@@ -1,0 +1,504 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-10-23T20:42:43+00:00",
+  "title": "Design System: Jinnx Animations",
+  "extensions": {
+    "colorMeta": {
+      "projection-black": {
+        "role": "neutral",
+        "displayName": "Projection Black",
+        "canonical": "oklch(0.135 0.006 60)",
+        "hexApprox": "#0a0806",
+        "tonalRamp": [
+          "oklch(0.15 0.003 60)",
+          "oklch(0.25 0.005 60)",
+          "oklch(0.35 0.006 60)",
+          "oklch(0.45 0.006 60)",
+          "oklch(0.6 0.006 60)",
+          "oklch(0.72 0.005 60)",
+          "oklch(0.84 0.004 60)",
+          "oklch(0.95 0.001 60)"
+        ],
+        "cssVar": "--black"
+      },
+      "letterbox-void": {
+        "role": "neutral",
+        "displayName": "Letterbox Void",
+        "canonical": "#000",
+        "hexApprox": "#000000",
+        "tonalRamp": [
+          "#000000",
+          "oklch(0.25 0 0)",
+          "oklch(0.35 0 0)",
+          "oklch(0.45 0 0)",
+          "oklch(0.6 0 0)",
+          "oklch(0.72 0 0)",
+          "oklch(0.84 0 0)",
+          "oklch(0.95 0 0)"
+        ],
+        "cssVar": "--void"
+      },
+      "projector-white": {
+        "role": "neutral",
+        "displayName": "Projector White",
+        "canonical": "oklch(0.955 0.017 85)",
+        "hexApprox": "#f5f0e4",
+        "tonalRamp": [
+          "oklch(0.15 0.01 85)",
+          "oklch(0.25 0.014 85)",
+          "oklch(0.35 0.017 85)",
+          "oklch(0.45 0.017 85)",
+          "oklch(0.6 0.017 85)",
+          "oklch(0.72 0.015 85)",
+          "oklch(0.84 0.01 85)",
+          "oklch(0.95 0.004 85)"
+        ],
+        "cssVar": "--screen"
+      },
+      "projector-dim": {
+        "role": "neutral",
+        "displayName": "Projector Dim",
+        "canonical": "oklch(0.8 0.018 80)",
+        "hexApprox": "#c4bdb1",
+        "tonalRamp": [
+          "oklch(0.15 0.01 80)",
+          "oklch(0.25 0.015 80)",
+          "oklch(0.35 0.018 80)",
+          "oklch(0.45 0.018 80)",
+          "oklch(0.6 0.018 80)",
+          "oklch(0.72 0.016 80)",
+          "oklch(0.84 0.011 80)",
+          "oklch(0.95 0.004 80)"
+        ],
+        "cssVar": "--screen-dim"
+      },
+      "projector-faint": {
+        "role": "neutral",
+        "displayName": "Projector Faint",
+        "canonical": "oklch(0.66 0.016 75)",
+        "hexApprox": "#989188",
+        "tonalRamp": [
+          "oklch(0.15 0.009 75)",
+          "oklch(0.25 0.013 75)",
+          "oklch(0.35 0.016 75)",
+          "oklch(0.45 0.016 75)",
+          "oklch(0.6 0.016 75)",
+          "oklch(0.72 0.014 75)",
+          "oklch(0.84 0.009 75)",
+          "oklch(0.95 0.003 75)"
+        ],
+        "cssVar": "--screen-faint"
+      },
+      "marquee-amber": {
+        "role": "primary",
+        "displayName": "Marquee Amber",
+        "canonical": "oklch(0.8 0.152 72)",
+        "hexApprox": "#f9ac3a",
+        "tonalRamp": [
+          "oklch(0.15 0.085 72)",
+          "oklch(0.25 0.125 72)",
+          "oklch(0.35 0.152 72)",
+          "oklch(0.45 0.152 72)",
+          "oklch(0.6 0.152 72)",
+          "oklch(0.72 0.135 72)",
+          "oklch(0.84 0.09 72)",
+          "oklch(0.95 0.032 72)"
+        ],
+        "cssVar": "--amber"
+      },
+      "amber-ink": {
+        "role": "primary",
+        "displayName": "Amber Ink",
+        "canonical": "oklch(0.2 0.03 60)",
+        "hexApprox": "#201308",
+        "tonalRamp": [
+          "oklch(0.15 0.017 60)",
+          "oklch(0.25 0.025 60)",
+          "oklch(0.35 0.03 60)",
+          "oklch(0.45 0.03 60)",
+          "oklch(0.6 0.03 60)",
+          "oklch(0.72 0.027 60)",
+          "oklch(0.84 0.018 60)",
+          "oklch(0.95 0.006 60)"
+        ],
+        "cssVar": "--amber-ink"
+      },
+      "splice-line": {
+        "role": "neutral",
+        "displayName": "Splice Line",
+        "canonical": "oklch(0.31 0.01 70)",
+        "hexApprox": "#34302b",
+        "tonalRamp": [
+          "oklch(0.15 0.006 70)",
+          "oklch(0.25 0.008 70)",
+          "oklch(0.35 0.01 70)",
+          "oklch(0.45 0.01 70)",
+          "oklch(0.6 0.01 70)",
+          "oklch(0.72 0.009 70)",
+          "oklch(0.84 0.006 70)",
+          "oklch(0.95 0.002 70)"
+        ],
+        "cssVar": "--line"
+      },
+      "splice-line-soft": {
+        "role": "neutral",
+        "displayName": "Splice Line Soft",
+        "canonical": "oklch(0.22 0.008 65)",
+        "hexApprox": "#1d1a17",
+        "tonalRamp": [
+          "oklch(0.15 0.004 65)",
+          "oklch(0.25 0.007 65)",
+          "oklch(0.35 0.008 65)",
+          "oklch(0.45 0.008 65)",
+          "oklch(0.6 0.008 65)",
+          "oklch(0.72 0.007 65)",
+          "oklch(0.84 0.005 65)",
+          "oklch(0.95 0.002 65)"
+        ],
+        "cssVar": "--line-soft"
+      },
+      "leader-base": {
+        "role": "neutral",
+        "displayName": "Leader Base",
+        "canonical": "oklch(0.2 0.006 70)",
+        "hexApprox": "#181613",
+        "tonalRamp": [
+          "oklch(0.15 0.006 70)",
+          "oklch(0.26 0.006 70)",
+          "oklch(0.37 0.006 70)",
+          "oklch(0.48 0.006 70)",
+          "oklch(0.60 0.006 70)",
+          "oklch(0.72 0.006 70)",
+          "oklch(0.84 0.006 70)",
+          "oklch(0.95 0.006 70)"
+        ],
+        "note": "The grey film base behind the countdown leader."
+      },
+      "black-raised": {
+        "role": "neutral",
+        "displayName": "Black Raised",
+        "canonical": "oklch(0.17 0.006 60)",
+        "hexApprox": "#110f0d",
+        "tonalRamp": [
+          "oklch(0.15 0.006 60)",
+          "oklch(0.26 0.006 60)",
+          "oklch(0.37 0.006 60)",
+          "oklch(0.48 0.006 60)",
+          "oklch(0.60 0.006 60)",
+          "oklch(0.72 0.006 60)",
+          "oklch(0.84 0.006 60)",
+          "oklch(0.95 0.006 60)"
+        ],
+        "note": "Boards inside the picture: the slate, and film-strip frame wells before footage loads."
+      },
+      "black-deep": {
+        "role": "neutral",
+        "displayName": "Black Deep",
+        "canonical": "oklch(0.1 0.01 60)",
+        "hexApprox": "#050302",
+        "tonalRamp": [
+          "oklch(0.15 0.01 60)",
+          "oklch(0.26 0.01 60)",
+          "oklch(0.37 0.01 60)",
+          "oklch(0.48 0.01 60)",
+          "oklch(0.60 0.01 60)",
+          "oklch(0.72 0.01 60)",
+          "oklch(0.84 0.01 60)",
+          "oklch(0.95 0.01 60)"
+        ],
+        "note": "The ticket stub on hover and focus."
+      },
+      "error-ink": {
+        "role": "error",
+        "displayName": "Error Ink",
+        "canonical": "oklch(0.36 0.15 28)",
+        "hexApprox": "#790002",
+        "tonalRamp": [
+          "oklch(0.15 0.084 28)",
+          "oklch(0.25 0.124 28)",
+          "oklch(0.35 0.15 28)",
+          "oklch(0.45 0.15 28)",
+          "oklch(0.6 0.15 28)",
+          "oklch(0.72 0.133 28)",
+          "oklch(0.84 0.089 28)",
+          "oklch(0.95 0.031 28)"
+        ],
+        "note": "Token --err in global.css; used for both the invalid underline and the error message."
+      }
+    },
+    "typographyMeta": {
+      "card": {
+        "displayName": "Title Card",
+        "purpose": "Act-sequence title cards; weight varies 250/600/900 per card."
+      },
+      "display": {
+        "displayName": "Display",
+        "purpose": "Hero title and section headlines; poster title and footer wordmark are larger 900 settings."
+      },
+      "marquee": {
+        "displayName": "Marquee",
+        "purpose": "Big Shoulders Inline in amber for the Now Showing sign only."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Format lists (300, 800 on hover) and process step titles."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Audience names, billing-block lines and brief input text."
+      },
+      "lead": {
+        "displayName": "Lead",
+        "purpose": "Hero offer line, section subheads, shot captions; 30 to 40ch."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Paragraph copy in projector dim; 44 to 48ch."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Buttons, nav, chips, legends, field labels; condensed caps, wider tracking at smaller sizes."
+      },
+      "timecode": {
+        "displayName": "Timecode",
+        "purpose": "Mono at 87.5% width for HUD, frame captions, edge codes, step numbers, reel time only."
+      }
+    },
+    "shadows": [],
+    "depth": [
+      {
+        "name": "video-scrim-desktop",
+        "value": "linear-gradient(90deg, oklch(0 0 0 / 0.72) 0%, oklch(0 0 0 / 0.38) 38%, oklch(0 0 0 / 0) 70%), linear-gradient(0deg, oklch(0 0 0 / 0.7) 0%, oklch(0 0 0 / 0) 46%)",
+        "purpose": "Carries text over hero footage."
+      },
+      {
+        "name": "video-scrim-mobile",
+        "value": "linear-gradient(0deg, oklch(0 0 0 / 0.86) 0%, oklch(0 0 0 / 0.45) 48%, oklch(0 0 0 / 0.1) 75%)",
+        "purpose": "Hero scrim under 720px."
+      },
+      {
+        "name": "shot-caption-scrim",
+        "value": "linear-gradient(0deg, oklch(0 0 0 / 0.7), oklch(0 0 0 / 0) 50%)",
+        "purpose": "Under captions on shot title cards."
+      },
+      {
+        "name": "film-grain",
+        "value": "url(/grain.png) 128px; opacity 0.42; mix-blend-mode soft-light; 0.42s steps(3) infinite",
+        "purpose": "Print grain over the whole page; stops when motion is off."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Expo-out arrivals and hover transitions (button wipe 0.42s, nav underline 0.35s)."
+      },
+      {
+        "name": "ease-cut",
+        "value": "cubic-bezier(0.7, 0, 0.84, 0)",
+        "purpose": "Declared exit curve for cuts."
+      },
+      {
+        "name": "hard-cut",
+        "value": "visibility swap, 0ms",
+        "purpose": "Title cards, hero shots and the presents card change by hard cut, never crossfade."
+      },
+      {
+        "name": "held-push",
+        "value": "scale 1 to 1.07 across a card's scroll hold",
+        "purpose": "Slow camera push on held title cards."
+      },
+      {
+        "name": "flash-frame",
+        "value": "white overlay opacity 0.42 to 0 over 0.22s",
+        "purpose": "Fires on the cut to the amber title card."
+      },
+      {
+        "name": "letterbox-open",
+        "value": "scope 2.39:1 bars to 56px/40px, scroll-scrubbed (scrub 0.5) over 60% of hero height; intro open 0.95s expo.inOut",
+        "purpose": "Signature: the frame opens from scope to full frame."
+      },
+      {
+        "name": "line-reveal",
+        "value": "lines yPercent 108 to 0, 1.1s expo.out, stagger 0.09",
+        "purpose": "Hero title arrival."
+      },
+      {
+        "name": "marquee-flicker",
+        "value": "opacity 0.28/1/0.4/1/0.7/1 over 0.7s",
+        "purpose": "Now Showing sign lights up once on entry."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "durations 0.01ms; grain, video and pinned travel off",
+        "purpose": "Keep every state change, drop the travel."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "xs",
+        "value": "560px"
+      },
+      {
+        "name": "sm",
+        "value": "720px"
+      },
+      {
+        "name": "md",
+        "value": "900px"
+      },
+      {
+        "name": "nav",
+        "value": "960px"
+      },
+      {
+        "name": "lg",
+        "value": "1100px"
+      },
+      {
+        "name": "max",
+        "value": "1440px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Amber Button",
+      "kind": "button",
+      "refersTo": "button-amber",
+      "description": "Primary action: Start a project. Square, billed caps, white wipe on hover.",
+      "html": "<button class=\"ds-btn-amber\">Start a project <svg viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path d=\"M2 8h10.5M8.5 4 12.5 8l-4 4\" stroke=\"currentColor\" stroke-width=\"1.7\" fill=\"none\"/></svg></button>",
+      "css": ".ds-btn-amber{position:relative;isolation:isolate;display:inline-flex;align-items:center;gap:.6em;min-height:3.25rem;padding:0 1.35em;border:0;border-radius:0;background:var(--amber, oklch(0.8 0.152 72));color:var(--amber-ink, oklch(0.2 0.03 60));font-family:\"Big Shoulders\",\"Arial Narrow\",sans-serif;font-weight:700;font-size:1.15rem;letter-spacing:.06em;text-transform:uppercase;line-height:1;cursor:pointer}.ds-btn-amber svg{width:.85em;height:.85em}.ds-btn-amber::before{content:\"\";position:absolute;inset:0;z-index:-1;background:var(--screen, oklch(0.955 0.017 85));clip-path:inset(0 100% 0 0);transition:clip-path .42s cubic-bezier(0.16,1,0.3,1)}.ds-btn-amber:hover::before,.ds-btn-amber:focus-visible::before{clip-path:inset(0 0 0 0)}.ds-btn-amber:focus-visible{outline:2px solid var(--amber, oklch(0.8 0.152 72));outline-offset:3px}.ds-btn-amber:active{transform:translateY(1px)}"
+    },
+    {
+      "name": "Ghost Button",
+      "kind": "button",
+      "refersTo": "button-ghost",
+      "description": "Secondary action: Watch the reel. Hairline that turns amber.",
+      "html": "<button class=\"ds-btn-ghost\"><svg viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path d=\"M4 2.5v11l9-5.5z\" fill=\"currentColor\"/></svg> Watch the reel</button>",
+      "css": ".ds-btn-ghost{display:inline-flex;align-items:center;gap:.6em;min-height:3.25rem;padding:0 1.35em;border-radius:0;background:transparent;color:var(--screen, oklch(0.955 0.017 85));border:1px solid color-mix(in oklch, oklch(0.955 0.017 85) 45%, transparent);font-family:\"Big Shoulders\",\"Arial Narrow\",sans-serif;font-weight:700;font-size:1.15rem;letter-spacing:.06em;text-transform:uppercase;line-height:1;cursor:pointer;transition:color .25s cubic-bezier(0.16,1,0.3,1),border-color .25s cubic-bezier(0.16,1,0.3,1)}.ds-btn-ghost svg{width:.85em;height:.85em}.ds-btn-ghost:hover,.ds-btn-ghost:focus-visible{border-color:var(--amber, oklch(0.8 0.152 72));color:var(--amber, oklch(0.8 0.152 72))}.ds-btn-ghost:focus-visible{outline:2px solid var(--amber, oklch(0.8 0.152 72));outline-offset:3px}"
+    },
+    {
+      "name": "Format Chips",
+      "kind": "chip",
+      "refersTo": "chip",
+      "description": "Radio chips that start a brief from the hero; selected flips to solid white.",
+      "html": "<div class=\"ds-chips\"><label class=\"ds-chip\"><input type=\"radio\" name=\"ds-f\" checked><span>Book trailer</span></label><label class=\"ds-chip\"><input type=\"radio\" name=\"ds-f\"><span>Game trailer</span></label><label class=\"ds-chip\"><input type=\"radio\" name=\"ds-f\"><span>Explainer</span></label></div>",
+      "css": ".ds-chips{display:flex;flex-wrap:wrap;gap:.5rem;padding:1rem;background:oklch(0.135 0.006 60)}.ds-chip{position:relative}.ds-chip input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}.ds-chip span{display:inline-flex;align-items:center;min-height:2.5rem;padding:0 .9em;border:1px solid color-mix(in oklch, oklch(0.955 0.017 85) 32%, transparent);background:oklch(0 0 0 / .35);color:var(--screen-dim, oklch(0.8 0.018 80));font-family:\"Big Shoulders\",\"Arial Narrow\",sans-serif;font-weight:600;font-size:1.02rem;letter-spacing:.08em;text-transform:uppercase;transition:color .2s,border-color .2s,background-color .2s}.ds-chip input:hover+span{border-color:oklch(0.955 0.017 85);color:oklch(0.955 0.017 85)}.ds-chip input:checked+span{background:oklch(0.955 0.017 85);border-color:oklch(0.955 0.017 85);color:oklch(0.2 0.03 60)}.ds-chip input:focus-visible+span{outline:2px solid oklch(0.8 0.152 72);outline-offset:2px}"
+    },
+    {
+      "name": "Billing Field",
+      "kind": "input",
+      "refersTo": "billing-field",
+      "description": "Poster billing-block input: label in wide caps, underline only, on amber; the placeholder is a sentence-case hint so an empty line never reads as filled.",
+      "html": "<div class=\"ds-bb\"><label class=\"ds-bb-field\"><span>Starring</span><input type=\"text\" placeholder=\"Your name\"></label></div>",
+      "css": ".ds-bb{background:oklch(0.8 0.152 72);color:oklch(0.2 0.03 60);padding:1.5rem}.ds-bb-field{display:grid;gap:.25rem}.ds-bb-field span{font-family:\"Big Shoulders\",\"Arial Narrow\",sans-serif;font-weight:600;font-size:.82rem;letter-spacing:.22em;text-transform:uppercase}.ds-bb-field input{width:100%;border:0;border-bottom:2px solid oklch(0.2 0.03 60);border-radius:0;background:transparent;color:oklch(0.2 0.03 60);font-family:\"Big Shoulders\",\"Arial Narrow\",sans-serif;font-weight:700;font-size:clamp(1.6rem,1.3rem + 1.4vw,2.5rem);line-height:1.1;text-transform:uppercase;padding:.12em 0 .18em}.ds-bb-field input:focus{outline:none;border-bottom-width:3px;background:oklch(1 0 0 / .14)}.ds-bb-field input:focus-visible{outline:2px solid oklch(0.2 0.03 60);outline-offset:3px}.ds-bb-field input::placeholder{font-family:\"Hanken Grotesk\",ui-sans-serif,system-ui,sans-serif;font-weight:400;text-transform:none;letter-spacing:0;font-size:clamp(1.2rem,1.08rem + 0.55vw,1.5rem);color:color-mix(in oklch,oklch(0.2 0.03 60) 80%,oklch(0.8 0.152 72));opacity:1}"
+    },
+    {
+      "name": "Ticket Stub",
+      "kind": "button",
+      "refersTo": "ticket",
+      "description": "The final send: notched ticket with dashed perforations.",
+      "html": "<div class=\"ds-ticket-wrap\"><button class=\"ds-ticket\"><span>Send the brief</span></button></div>",
+      "css": ".ds-ticket-wrap{background:oklch(0.8 0.152 72);padding:1.5rem;display:grid;place-items:center}.ds-ticket{--notch:13px;position:relative;display:inline-flex;align-items:center;min-height:4.2rem;padding:0 2.6em;border:0;border-radius:0;background:oklch(0.2 0.03 60);color:oklch(0.8 0.152 72);font-family:\"Big Shoulders\",\"Arial Narrow\",sans-serif;font-weight:800;font-size:1.5rem;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;-webkit-mask:radial-gradient(circle var(--notch) at 0 50%,transparent 98%,#000) left/51% 100% no-repeat,radial-gradient(circle var(--notch) at 100% 50%,transparent 98%,#000) right/51% 100% no-repeat;mask:radial-gradient(circle var(--notch) at 0 50%,transparent 98%,#000) left/51% 100% no-repeat,radial-gradient(circle var(--notch) at 100% 50%,transparent 98%,#000) right/51% 100% no-repeat;transition:background-color .25s,color .25s,transform .25s cubic-bezier(0.16,1,0.3,1)}.ds-ticket::before,.ds-ticket::after{content:\"\";position:absolute;top:18%;bottom:18%;border-left:2px dashed currentColor;opacity:.55}.ds-ticket::before{left:1.4em}.ds-ticket::after{right:1.4em}.ds-ticket:hover,.ds-ticket:focus-visible{background:oklch(0.1 0.01 60);color:oklch(0.955 0.017 85)}.ds-ticket:focus-visible{outline:2px solid oklch(0.2 0.03 60);outline-offset:3px}.ds-ticket:active{transform:translateY(1px) scale(.99)}"
+    },
+    {
+      "name": "Letterbox Nav",
+      "kind": "nav",
+      "refersTo": "letterbox-bar",
+      "description": "True-black top bar: wordmark, condensed caps links with amber underline, small amber CTA.",
+      "html": "<header class=\"ds-lb\"><a class=\"ds-brand\" href=\"#\"><b>Jinnx</b><span>Animations</span></a><nav class=\"ds-nav\"><a href=\"#\" aria-current=\"true\">Formats</a><a href=\"#\">Samples</a><a href=\"#\">Process</a></nav><a class=\"ds-cta\" href=\"#\">Start a project</a></header>",
+      "css": ".ds-lb{display:flex;align-items:center;gap:1.5rem;height:56px;padding:0 24px;background:#000;color:oklch(0.955 0.017 85)}.ds-brand{display:inline-flex;align-items:baseline;gap:.4em;margin-right:auto;text-decoration:none;color:inherit;font-family:\"Big Shoulders\",\"Arial Narrow\",sans-serif;text-transform:uppercase;line-height:1}.ds-brand b{font-weight:800;font-size:1.6rem;letter-spacing:.04em}.ds-brand span{font-weight:400;font-size:1.05rem;letter-spacing:.24em;color:oklch(0.8 0.018 80)}.ds-nav{display:flex;gap:1.5rem}.ds-nav a{position:relative;padding-block:.4em;font-family:\"Big Shoulders\",\"Arial Narrow\",sans-serif;font-weight:600;font-size:1.05rem;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;color:oklch(0.8 0.018 80)}.ds-nav a::after{content:\"\";position:absolute;left:0;right:0;bottom:.1em;height:1px;background:oklch(0.8 0.152 72);transform:scaleX(0);transform-origin:left;transition:transform .35s cubic-bezier(0.16,1,0.3,1)}.ds-nav a:hover,.ds-nav a:focus-visible,.ds-nav a[aria-current=\"true\"]{color:oklch(0.955 0.017 85)}.ds-nav a:hover::after,.ds-nav a:focus-visible::after,.ds-nav a[aria-current=\"true\"]::after{transform:scaleX(1)}.ds-nav a:focus-visible,.ds-cta:focus-visible{outline:2px solid oklch(0.8 0.152 72);outline-offset:3px}.ds-cta{display:inline-flex;align-items:center;min-height:2.4rem;padding:0 1em;background:oklch(0.8 0.152 72);color:oklch(0.2 0.03 60);font-family:\"Big Shoulders\",\"Arial Narrow\",sans-serif;font-weight:700;font-size:.98rem;letter-spacing:.06em;text-transform:uppercase;text-decoration:none}.ds-cta:hover{background:oklch(0.955 0.017 85)}"
+    },
+    {
+      "name": "Timecode HUD",
+      "kind": "custom",
+      "description": "Bottom letterbox bar: pause control, amber scene number, mono shot label, running timecode, amber playhead.",
+      "html": "<div class=\"ds-hud\"><i class=\"ds-ph\"><b style=\"--p:.38\"></b></i><button class=\"ds-pause\"><svg viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path d=\"M4 2.5h3v11H4zM9 2.5h3v11H9z\" fill=\"currentColor\"/></svg>Pause motion</button><p class=\"ds-label\"><b>SC 03</b>Now showing</p><p class=\"ds-tc\">TC 00:00:57:20</p></div>",
+      "css": ".ds-hud{position:relative;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:1.5rem;height:40px;padding:0 24px;background:#000;font-family:\"Martian Mono\",ui-monospace,monospace;font-stretch:87.5%;font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:oklch(0.66 0.016 75)}.ds-hud p{margin:0}.ds-ph{position:absolute;left:0;right:0;top:0;height:1px;background:oklch(0.22 0.008 65)}.ds-ph b{position:absolute;inset:0;background:oklch(0.8 0.152 72);transform-origin:left;transform:scaleX(var(--p))}.ds-pause{display:inline-flex;align-items:center;gap:.6em;min-height:36px;border:0;background:none;color:oklch(0.8 0.018 80);font-family:\"Big Shoulders\",\"Arial Narrow\",sans-serif;font-weight:600;font-size:.92rem;letter-spacing:.1em;text-transform:uppercase;cursor:pointer}.ds-pause svg{width:14px;height:14px}.ds-pause:hover{color:oklch(0.8 0.152 72)}.ds-pause:focus-visible{outline:2px solid oklch(0.8 0.152 72);outline-offset:3px}.ds-label{justify-self:center;white-space:nowrap}.ds-label b{color:oklch(0.8 0.152 72);font-weight:500;margin-right:1.2em}.ds-tc{font-variant-numeric:tabular-nums;color:oklch(0.8 0.018 80)}"
+    },
+    {
+      "name": "Amber Title Card",
+      "kind": "card",
+      "refersTo": "title-card-amber",
+      "description": "Full-field amber title card that the edit hard-cuts to.",
+      "html": "<div class=\"ds-card\"><p>We make it move.</p></div>",
+      "css": ".ds-card{display:grid;place-items:center;min-height:16rem;padding:2rem;background:oklch(0.8 0.152 72);color:oklch(0.2 0.03 60)}.ds-card p{margin:0;font-family:\"Big Shoulders\",\"Arial Narrow\",sans-serif;font-weight:900;font-size:clamp(3rem,1rem + 6vw,6rem);line-height:.88;letter-spacing:.01em;text-transform:uppercase;text-align:center}"
+    }
+  ],
+  "narrative": {
+    "northStar": "Coming Attractions",
+    "overview": "The whole site is a theatrical trailer for the studio. The ground is projection black, the page sits between true-black letterbox bars that carry the navigation above and a burnt-in timecode below, and the story is told in title cards that hard-cut on scroll. Type is projector white set in condensed billing-block caps; marquee amber is the single action colour and is allowed to flood whole fields, from a title card to the poster that holds the enquiry form. Footage is always the hero: video runs full bleed, and every piece of text that sits on it is protected by a black scrim.\n\nDensity changes with the edit. Held shots and title cards are sparse and huge, one statement per screen; the working sections (formats, process, the brief) are tighter, ruled with thin splice lines and organised in columns. Motion follows a trailer editor's grammar: hard cuts between states, slow camera pushes on held cards, expo-out arrivals, and nothing that bounces. Film grain lies over everything like a print. Corners are square throughout, because a frame, a slate and a poster are rectangles.\n\nThe direction explicitly refuses the category default of a showreel hero over a statement and a grid of thumbnails. Every device here comes from the cinema: leader countdown, letterbox, slate, film strip with edge codes, marquee, billing block, ticket stub.",
+    "keyCharacteristics": [
+      "Projection black ground with true-black letterbox bars fixed top and bottom.",
+      "One action colour, marquee amber, used for actions and for whole title-card and poster fields.",
+      "Condensed uppercase display (Big Shoulders) for everything that is billed; a calm grotesk (Hanken Grotesk) for sentences; mono (Martian Mono) only for timecode and frame data.",
+      "Hard cuts, not fades; slow pushes on held cards; expo-out arrivals.",
+      "Square corners, thin splice lines, film grain, no shadows."
+    ],
+    "rules": [
+      {
+        "name": "The Marquee Rule",
+        "body": "Amber is the only chromatic colour in the interface. It marks what you can act on and the frames the edit wants you to stop on. No second accent; colour beyond amber comes from the footage itself.",
+        "section": "colors"
+      },
+      {
+        "name": "The Outside-the-Picture Rule",
+        "body": "True black (#000) belongs to the letterbox and to whatever sits behind video. Page sections use projection black so the bars always read as the edge of the frame.",
+        "section": "colors"
+      },
+      {
+        "name": "The Footage Contrast Rule",
+        "body": "Small text over footage is projector white or projector dim, never faint, and holds 4.5:1 against the bright frames of every shot that can play behind it, not just the poster frame. Check it shot by shot whenever a clip is swapped.",
+        "section": "colors"
+      },
+      {
+        "name": "The Billing Rule",
+        "body": "Anything billed (titles, names, labels, buttons) is condensed uppercase Big Shoulders. Sentences are never set in caps; they stay in Hanken Grotesk sentence case.",
+        "section": "typography"
+      },
+      {
+        "name": "The Timecode Rule",
+        "body": "Mono appears only for time, frame numbers, shot labels and edge codes. Never for headings, body or buttons.",
+        "section": "typography"
+      },
+      {
+        "name": "The Spaced Credit Rule",
+        "body": "Wide-tracked light caps (0.24em to 0.58em) are reserved for credit lines that sit under or over a big title: \"presents\", \"Animations\" in the wordmark, \"Coming soon\". Pull the right margin back by the same tracking so the line centres.",
+        "section": "typography"
+      },
+      {
+        "name": "The Lifted Comma Rule",
+        "body": "At display leading under 1, punctuation whose tail would land on the caps of the next line is set in its own span and lifted 0.12em, so \"Stories,\" keeps its comma and \"MOTION\" never gains an accent.",
+        "section": "typography"
+      },
+      {
+        "name": "The Projection Rule",
+        "body": "Nothing floats. Surfaces are flat fields of black, white or amber; text on video gets a black gradient scrim, not a card or a shadow. On landscape screens it runs 78% to 0% from the left and 72% to 0% from the bottom; on portrait screens, where the title block spans the frame, it rises from the bottom at 88%, holds 56% at two-thirds height and fades out near the top bar.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Print Rule",
+        "body": "Grain is part of the material and sits over everything at 0.42 opacity, soft-light, stepping three frames at a time. It stops when motion is paused.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do put the navigation and the timecode in true-black letterbox bars (#000) and keep page sections on projection black.",
+      "Do use marquee amber for every primary action and let it flood whole fields (a title card, the poster) when the edit needs a beat.",
+      "Do set titles, names, labels and buttons in condensed uppercase Big Shoulders and sentences in Hanken Grotesk sentence case.",
+      "Do keep mono for timecode, frame numbers, shot labels and edge codes only.",
+      "Do change state with hard cuts; use expo-out (cubic-bezier(0.16, 1, 0.3, 1)) for arrivals and slow pushes for held frames.",
+      "Do protect text on footage with a black gradient scrim and label every rendered loop as a studio sample.",
+      "Do keep corners square and rules thin (1px hairlines, 2px for billing underlines and the slate).",
+      "Do stop grain, video and scroll travel when motion is paused or reduced, while keeping every state change."
+    ],
+    "donts": [
+      "Don't build a showreel hero over a statement and a grid of thumbnails.",
+      "Don't add a second accent colour; colour beyond amber comes from the footage.",
+      "Don't round corners, add drop shadows or float cards.",
+      "Don't crossfade between scenes or cards, and don't use bounce or elastic easing.",
+      "Don't set body copy in caps or headings in mono."
+    ]
+  }
+}

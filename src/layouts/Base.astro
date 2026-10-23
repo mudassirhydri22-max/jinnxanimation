@@ -1,0 +1,58 @@
+---
+import '../styles/global.css';
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Jinnx Animations | Trailers, Illustration and Motion Graphics Studio</title>
+    <meta name="description" content="Jinnx Animations makes book trailers, game trailers, explainers, illustration and motion graphics for authors, brands and game makers." />
+    <meta name="theme-color" content="#000000" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="canonical" href="https://jinnxanimations.com/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Jinnx Animations" />
+    <meta property="og:title" content="Jinnx Animations: stories, set in motion" />
+    <meta property="og:description" content="Trailers, illustration and motion graphics for authors, brands and game makers." />
+    <meta property="og:image" content="https://jinnxanimations.com/og-image.jpg" />
+    <meta property="og:url" content="https://jinnxanimations.com/" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href="/fonts/big-shoulders.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin />
+    <script type="application/ld+json" is:inline>
+      {
+        "@context": "https://schema.org",
+        "@type": "ProfessionalService",
+        "name": "Jinnx Animations",
+        "description": "Animation and illustration studio making book trailers, game trailers, explainers, illustration and motion graphics.",
+        "url": "https://jinnxanimations.com/",
+        "email": "hello@jinnxanimations.com",
+        "knowsAbout": ["Book trailers", "Game trailers", "Explainer videos", "Illustration", "Motion graphics", "Logo animation"]
+      }
+    </script>
+    <script is:inline>
+      // Runs before first paint: decide whether the leader countdown plays this visit.
+      (function () {
+        var root = document.documentElement;
+        root.classList.add('js');
+        var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        var seen = false, off = false;
+        try { seen = sessionStorage.getItem('jx-leader') === '1'; } catch (e) {}
+        try { off = localStorage.getItem('jx-motion') === 'off'; } catch (e) {}
+        if (off || reduce) root.classList.add('motion-off');
+        if (!seen && !reduce && !off) {
+          root.classList.add('intro');
+          // failsafe: never leave the countdown up if scripts fail to load
+          window.__jxIntroTimer = setTimeout(function () { root.classList.remove('intro'); }, 4200);
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <slot />
+    <script>
+      import '../scripts/main.js';
+    </script>
+  </body>
+</html>

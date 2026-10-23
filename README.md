@@ -1,2 +1,105 @@
-# jinnxanimations
-Jinnx animations
+# Jinnx Animations
+
+The studio site for Jinnx Animations: trailers, illustration and motion graphics for authors, brands and game makers.
+
+The whole page plays like a film trailer. A countdown leader runs on the first visit, letterbox bars open onto a reel of rendered loops, title cards cut as you scroll, formats are listed as three cinema "screens", the process is a clapperboard that claps on every step, and the enquiry form is set as a movie poster's billing block.
+
+Built with [Astro](https://astro.build) (static output) and [GSAP](https://gsap.com) (ScrollTrigger and SplitText, both free since GSAP 3.13).
+
+## Run it
+
+```bash
+npm install
+npm run dev       # http://localhost:4321
+npm run build     # static site in dist/
+npm run preview   # serve the built site
+```
+
+Node 18.20.8 or newer.
+
+## Deploy
+
+**Vercel:** push this folder to a GitHub repo, then "Add New Project" in Vercel and import it. Vercel detects Astro; no settings needed. Or run `npx vercel` in this folder.
+
+**Anywhere else:** run `npm run build` and upload `dist/` to any static host (Netlify, Cloudflare Pages, S3, cPanel).
+
+## Before you go live
+
+1. **Domain.** Replace `https://jinnxanimations.com` in `astro.config.mjs`, `src/layouts/Base.astro` (canonical, Open Graph, JSON-LD), `public/robots.txt` and `public/sitemap.xml`.
+2. **Email.** `hello@jinnxanimations.com` is a placeholder. Change it in `src/scripts/main.js` (`CONFIG.email`), `src/components/Poster.astro`, `src/components/Credits.astro` and the JSON-LD in `src/layouts/Base.astro`.
+3. **Form delivery.** By default "Send the brief" opens the visitor's email app with the brief filled in. To receive briefs directly, create a free form at [Formspree](https://formspree.io) or [Web3Forms](https://web3forms.com), copy `.env.example` to `.env`, and set `PUBLIC_FORM_ENDPOINT` to the form URL. On Vercel, add the same variable under Project Settings, Environment Variables.
+4. **Social image.** `public/og-image.jpg` (1200 x 630) is a still from the ember loop with the headline. Swap it for a frame of your own work when you have one.
+5. **Your own work.** Every clip on the site is an original studio sample rendered for this build, and each one is labelled "studio sample". When you have client work, swap it in (below) and drop the labels for real projects.
+
+## Where the words live
+
+| Section | File |
+| --- | --- |
+| Nav, letterbox bars, HUD, mobile menu, intro countdown | `src/components/Chrome.astro` |
+| Hero: headline, offer, format chips | `src/components/Hero.astro` |
+| Title cards that cut on scroll | `src/components/ActOne.astro` |
+| Now showing: the three screens and their formats | `src/components/NowShowing.astro` |
+| Studio samples film strip | `src/components/Samples.astro` |
+| From script to screen (slate + steps) | `src/components/Process.astro` |
+| The poster and billing-block form | `src/components/Poster.astro` |
+| End credits and post-credits scene | `src/components/Credits.astro` |
+| Reel player | `src/components/ReelPlayer.astro` |
+| Page title, description, meta | `src/layouts/Base.astro` |
+| All styling (colour and type tokens at the top) | `src/styles/global.css` |
+| All motion and behaviour | `src/scripts/main.js` |
+
+Format names used by the chips and "Start a ... project" links must match an `<option>` in the form's Format list in `Poster.astro`.
+
+## Videos
+
+All footage lives in `public/media/`. Each shot has:
+
+| File | Used for |
+| --- | --- |
+| `NAME-1080.mp4` / `NAME-1080.av1.mp4` | wide screens and high-density displays |
+| `NAME-720.mp4` / `NAME-720.av1.mp4` | everything else in landscape |
+| `NAME-portrait.mp4` / `NAME-portrait.av1.mp4` | phones in portrait (centre crop, 608 x 1080) |
+| `NAME-poster.jpg` / `NAME-poster-portrait.jpg` | still frame shown before the video loads |
+
+The script picks AV1 where the browser decodes it smoothly (about half the size) and H.264 everywhere else, so keep both. Shots: `ember`, `ink`, `form`, `vista`, `planet`, `words`. The full reel is `reel-1080`, `reel-720` (+ `.av1.mp4`) and `reel-poster.jpg`.
+
+To swap in a clip of your own, keep the file names (or add a new name and use it in `data-shot="..."`), then encode it:
+
+```bash
+# from a 1920x1080 master, 6 to 10 seconds, no audio
+ffmpeg -i master.mov -an -c:v libx264 -preset slow -crf 24 -pix_fmt yuv420p -movflags +faststart NAME-1080.mp4
+ffmpeg -i master.mov -an -vf scale=1280:720 -c:v libx264 -preset slow -crf 24 -pix_fmt yuv420p -movflags +faststart NAME-720.mp4
+ffmpeg -i master.mov -an -vf crop=608:1080:656:0 -c:v libx264 -preset slow -crf 24 -pix_fmt yuv420p -movflags +faststart NAME-portrait.mp4
+for f in NAME-1080 NAME-720 NAME-portrait; do
+  ffmpeg -i $f.mp4 -c:v libsvtav1 -preset 6 -crf 38 -g 48 -pix_fmt yuv420p -movflags +faststart $f.av1.mp4
+done
+ffmpeg -ss 2 -i master.mov -frames:v 1 -vf scale=1280:720 -q:v 4 NAME-poster.jpg
+ffmpeg -ss 2 -i master.mov -frames:v 1 -vf crop=608:1080:656:0,scale=540:960 -q:v 4 NAME-poster-portrait.jpg
+```
+
+If you replace the reel, update `REEL_MARKS` in `src/scripts/main.js` (the second each shot starts at, used when someone presses a sample frame) and the duration shown in `Samples.astro`.
+
+## Motion and accessibility
+
+- The countdown leader plays once per browser session and can be skipped with any key, click or scroll.
+- "Pause motion" in the bottom bar stops every video and loop, and remembers the choice.
+- Visitors with "reduce motion" switched on get a calm version: no countdown, no pinned scrolling, posters instead of autoplay.
+- Background clips are decorative and hidden from screen readers; every sample has a labelled play button.
+
+## Fonts
+
+Self-hosted in `public/fonts/` (Latin subset, WOFF2): Big Shoulders and Big Shoulders Inline (display), Hanken Grotesk (text), Martian Mono (timecode). All are under the SIL Open Font License; the licence files sit next to the fonts.
+
+## Project files
+
+```
+public/            fonts, media, favicon, grain texture, robots.txt, sitemap.xml
+render/            the toolkit that rendered every clip (see render/README.md)
+src/components/    one file per section
+src/layouts/       Base.astro (head, meta, intro flag)
+src/pages/         index.astro (section order)
+src/scripts/       main.js (GSAP, video, form, reel)
+src/styles/        global.css
+PRODUCT.md         who the site is for and what it must never claim
+DESIGN.md          the visual system (colour, type, motion, components)
+```

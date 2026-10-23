@@ -1,0 +1,23 @@
+<dialog class="reel" id="reel" aria-label="Jinnx Animations studio reel">
+  <div class="reel-stage">
+    <p class="reel-title">Studio reel<span> &middot; silent &middot; studio samples</span></p>
+    <button class="reel-close" type="button" data-close-reel>
+      Close
+      <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 3l10 10M13 3 3 13" stroke="currentColor" stroke-width="1.7" /></svg>
+    </button>
+    <video class="reel-v" playsinline muted preload="none" poster="/media/reel-poster.jpg" data-reel-video></video>
+    <span class="reel-bar reel-bar--t" aria-hidden="true"></span>
+    <span class="reel-bar reel-bar--b" aria-hidden="true"></span>
+  </div>
+  <div class="reel-ui">
+    <button class="reel-btn" type="button" data-reel-toggle aria-label="Pause the reel" data-paused="false">
+      <svg class="i-pause" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5h3v11H4zM9 2.5h3v11H9z" fill="currentColor" /></svg>
+      <svg class="i-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z" fill="currentColor" /></svg>
+    </button>
+    <div class="reel-track">
+      <input class="reel-scrub" type="range" min="0" max="1000" value="0" step="1" aria-label="Reel position" data-reel-scrub />
+      <span class="reel-tc" data-reel-tc>00:00:00:00</span>
+    </div>
+    <span aria-hidden="true">24 fps</span>
+  </div>
+</dialog>
