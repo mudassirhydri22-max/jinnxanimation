@@ -1,0 +1,13 @@
+# name	source	loop_start	clip_start	clip_len
+# source: peertube:UUID:HEIGHT (video.blender.org API), a direct URL, or zip:URL (archive holding one video).
+# loop_start: 6-second silent loop for the card (cropped to 16:9).
+# clip_start / clip_len: the excerpt with sound that plays in the screening-room player.
+spring	peertube:3d95fb3d-c866-42c8-9db1-fe82f48ccb95:804	70.5	50	24
+sintel	https://download.blender.org/durian/movies/Sintel.2010.1080p.mkv	312	304	24
+charge	peertube:04da454b-9893-4184-98f3-248d00625efe:1080	80.8	58	24
+hero	peertube:3eb93cab-79a2-4fd5-a636-d42e5c59ddea:536	46	46	24
+coffee	peertube:ff8fe61b-026f-4f07-b66b-2a790d6f6ab1:804	36.5	20	24
+sprite	peertube:a69d68a5-a0e0-4a80-9d66-49f093c97aaf:804	167	156	24
+llamigos	peertube:23f3ef79-15dc-44c5-aa45-cf92e78a4509:1080	10	10	24
+glass	peertube:64222c8a-c4c7-4b3b-9850-7fb2078edcf6:1080	137.5	10	24
+bbb	zip:https://download.blender.org/demo/movies/BBB/bbb_sunflower_1080p_30fps_normal.mp4.zip	92	172	24

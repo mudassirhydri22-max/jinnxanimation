@@ -236,6 +236,7 @@ The page is a vertical edit of full-viewport scenes. Each section carries a scen
 - **Act sequence:** Pinned stage; cards stack and cut on scroll over roughly 0.82 viewport per card. Without pinning, cards stack at 78svh each.
 - **Now Showing:** Three-column rows (name, formats, media) ruled by splice lines; two columns under 1100px; one column under 720px with the media moved above the text.
 - **Samples:** A horizontal film strip pinned and scrubbed by scroll on wide hover screens; a native scroll-snap strip on touch and under 900px.
+- **Screening room:** One 16:9 screen with the film's notes under it and a ruled programme of nine titles beside it; under 900px the programme becomes a sideways row of ticket-sized buttons between the screen and the notes.
 - **Process:** Sticky slate beside scrolling steps; under 900px the slate becomes a compact sticky strip under the nav.
 - **Poster:** Centred billing block, two columns of fields, one column under 720px.
 - **Breakpoints:** 560px, 720px, 900px, 960px (nav collapses to Menu), 1100px.
@@ -291,6 +292,9 @@ Samples run on a true-black strip with sprocket perforations top and bottom and 
 
 ### Slate
 The process section's clapperboard: diagonal black and white sticks, a 2px white-ruled board in three cells (production, scene, take). The scene number is amber. On each new step the stick claps shut and reopens with expo-out.
+
+### Screening Room
+One cinema screen and a programme board. The screen plays a silent six-second loop of the selected film; until a visitor picks a title, each loop plays once and the programme advances (held while the pointer or focus is inside). Picking a title is a hard cut: the still lands at once and the loop takes over. The selected programme row turns amber with its number. A mono plate on the screen and the HUD carry the credit (title, year, © Blender Foundation, licence, excerpt), because these films are third-party work shown as examples. The player reuses the reel dialog: the excerpt plays with sound at the film's own aspect ratio, and "Watch the full film" swaps in Blender's own embed, created only on request.
 
 ### Leader and Reel Player
 The first visit opens on a leader countdown (crosshair, double ring, sweeping wedge, giant numeral) that can be skipped. The reel player is a full-screen black dialog whose bars open from the middle like a letterbox, with square 44px controls, an amber scrubber and mono timecode.

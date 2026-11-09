@@ -1,0 +1,68 @@
+---
+// Screening room: open films by Blender Studio, screened as examples of each format.
+// None of this is Jinnx work, and the copy says so. The data (titles, licences, links)
+// lives in src/data/films.js; the media in public/media/films/.
+import { films, CLIP_SECONDS } from '../data/films.js';
+const first = films[0];
+const pad = (n) => String(n).padStart(2, '0');
+const startLabel = (f) => `Start ${/^[aeiou]/i.test(f.format) ? 'an' : 'a'} ${f.format.toLowerCase()}`;
+const credit = (f) => `${f.title} (${f.year}) · © Blender Foundation · ${f.licence.name} · excerpt`;
+const by4 = films.filter((f) => f.licence.name === 'CC BY 4.0');
+const by3 = films.filter((f) => f.licence.name === 'CC BY 3.0');
+---
+<section class="screening" id="screening" aria-labelledby="screening-title" data-hud={`SC 05|Screening · ${first.title} · © Blender Foundation`} data-screening>
+  <div class="wrap">
+    <header class="screening-head">
+      <h2 id="screening-title">Screening room</h2>
+      <p class="screening-lead">
+        Open films, screened as examples. Nine shorts made by Blender Studio and released under Creative Commons.
+        <strong>We did not make them.</strong> Each one shows what a format can look like, so you can point at a film and tell us &ldquo;like that&rdquo;.
+      </p>
+    </header>
+
+    <div class="screening-grid">
+      <div class="screen-frame">
+        <button class="screen-stage" type="button" data-screening-play data-screen-stage aria-label={`Play an excerpt of ${first.title}, with sound`}>
+          <video muted playsinline preload="none" poster={`/media/films/${first.id}-poster.jpg`} data-screen-video aria-hidden="true"></video>
+          <span class="play-cue" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4 2.5v11l9-5.5z" fill="currentColor" /></svg>Play excerpt</span>
+        </button>
+        <p class="screen-plate" data-screen-plate>{credit(first)}</p>
+      </div>
+
+      <div class="screen-info">
+        <p class="screen-kicker"><span data-screen-genre>{first.genre}</span> &middot; <span data-screen-runtime>{first.runtime}</span> &middot; <span data-screen-aspect>{first.aspect}</span></p>
+        <h3 data-screen-title>{first.title}</h3>
+        <p class="screen-note" data-screen-note>{first.note}</p>
+        <p class="screen-for">Reference for <b data-screen-for>{first.forLabel.toLowerCase()}</b></p>
+        <div class="screen-actions">
+          <button class="btn btn-amber btn-sm" type="button" data-screening-play>
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z" fill="currentColor" /></svg>
+            Play excerpt <span class="dur">0:{pad(CLIP_SECONDS)}</span>
+          </button>
+          <button class="btn btn-ghost btn-sm" type="button" data-screening-full>Full film <span class="dur" data-screen-full-runtime>{first.runtime}</span></button>
+          <a class="link-arrow" href="#brief" data-format={first.format} data-reference={`${first.title} (Blender Studio, ${first.year})`} data-screen-cta>{startLabel(first)}</a>
+        </div>
+      </div>
+
+      <ol class="programme" aria-label="Programme: choose a film for the screen">
+        {films.map((f, i) => (
+          <li>
+            <button class="prog" type="button" data-film={f.id} aria-pressed={i === 0 ? 'true' : 'false'}>
+              <span class="prog-no" aria-hidden="true">{pad(i + 1)}</span>
+              <span class="prog-title">{f.title}</span>
+              <span class="prog-meta">{f.year} &middot; {f.runtime} &middot; {f.forLabel}</span>
+            </button>
+          </li>
+        ))}
+      </ol>
+    </div>
+
+    <p class="screening-credits">
+      Films &copy; Blender Foundation, made by <a href="https://studio.blender.org/" rel="noopener" target="_blank">Blender Studio</a>.
+      {by4.map((f, i) => <>{i > 0 && ', '}<a href={f.page} rel="noopener" target="_blank">{f.title}</a></>)} under <a href={by4[0].licence.url} rel="noopener license" target="_blank">CC BY 4.0</a>;
+      {' '}{by3.map((f, i) => <>{i > 0 && ', '}<a href={f.page} rel="noopener" target="_blank">{f.title}</a></>)} under <a href={by3[0].licence.url} rel="noopener license" target="_blank">CC BY 3.0</a>.
+      The clips here are short excerpts, cut and re-encoded for the web; full films play from Blender&rsquo;s own video server.
+      Jinnx Animations is not affiliated with Blender Studio, and Blender Studio does not endorse us.
+    </p>
+  </div>
+</section>

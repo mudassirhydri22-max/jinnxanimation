@@ -37,7 +37,8 @@ Visitors judge an animation studio by watching. They skim the reel, check the fo
 - Background and showcase video is required ("videos in the background").
 - Mobile responsive is required.
 - GSAP animation is required.
-- Stock footage is unavailable; all footage is original loops rendered for this site.
+- The studio's own showcase (hero, title cards, studio samples, reel) is original loops rendered for this site; no stock footage.
+- The Screening room shows open films by Blender Studio (© Blender Foundation, Creative Commons Attribution) as examples of each format. They are third-party work: always credited, licence linked, marked as excerpts, and never presented as Jinnx work or as an endorsement.
 - No contact email, socials or domain have been supplied yet; any shown are placeholders to replace.
 
 ## Brand Commitments
@@ -47,7 +48,7 @@ Visitors judge an animation studio by watching. They skim the reel, check the fo
 
 ## Evidence on Hand
 
-None. The studio is new: no client names, past projects, testimonials, numbers, awards or press. Nothing of that kind may be invented. The rendered loops on the site are studio samples and must be labelled as samples wherever a visitor could take them for client work.
+None. The studio is new: no client names, past projects, testimonials, numbers, awards or press. Nothing of that kind may be invented. The rendered loops on the site are studio samples and must be labelled as samples wherever a visitor could take them for client work. The Blender Studio films in the Screening room are examples of formats, not evidence of Jinnx work, and must stay labelled that way.
 
 ## Product Principles
 

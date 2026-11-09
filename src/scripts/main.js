@@ -5,6 +5,8 @@ import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { SplitText } from 'gsap/SplitText';
 
+import { films as FILMS } from '../data/films.js';
+
 gsap.registerPlugin(ScrollTrigger, SplitText);
 
 /* ------------------------------------------------------------------ config */
@@ -162,7 +164,7 @@ function initLazyVideos() {
 
 /* ------------------------------------------------------------------ HUD: timecode, playhead, scene label */
 const hud = {
-  sc: null, name: null, tc: null, playhead: null, heroActive: true,
+  sc: null, name: null, tc: null, playhead: null, heroActive: true, active: null,
   init() {
     this.sc = $('[data-hud-sc]');
     this.name = $('[data-hud-name]');
@@ -181,14 +183,14 @@ const hud = {
     // scene labels from each section's data-hud="SC 03|Now showing"
     const navLinks = $$('.nav a');
     $$('[data-hud]').forEach((sec) => {
-      const [sc, name] = sec.dataset.hud.split('|');
       ScrollTrigger.create({
         trigger: sec, start: 'top 55%', end: 'bottom 55%',
         onToggle: (self) => {
           if (!self.isActive) return;
+          this.active = sec;
           this.heroActive = sec.id === 'top';
           if (this.heroActive) this.setShot(heroReel.current());
-          else this.set(sc, name);
+          else this.refresh(sec);
           navLinks.forEach((a) => a.setAttribute('aria-current', String(a.getAttribute('href') === `#${sec.id}`)));
         },
       });
@@ -197,6 +199,12 @@ const hud = {
   set(sc, name) {
     if (this.sc) this.sc.textContent = sc;
     if (this.name) this.name.textContent = name;
+  },
+  // re-read a section's data-hud="SC 05|Label" (the screening room rewrites its label per film)
+  refresh(sec) {
+    if (!sec || this.active !== sec) return;
+    const [sc, name] = sec.dataset.hud.split('|');
+    this.set(sc, name);
   },
   setShot(shot) {
     if (!this.heroActive || !shot) return;
@@ -280,7 +288,7 @@ const heroReel = {
   },
   schedule() {
     clearTimeout(this.timer);
-    if (!motion.on || !this.inView || reelPlayer.isOpen) return;
+    if (!motion.on || !this.inView || playerOpen()) return;
     this.timer = setTimeout(() => this.cut(), HERO_HOLD * 1000);
   },
   cut() {
@@ -300,7 +308,7 @@ const heroReel = {
   },
   pause() { clearTimeout(this.timer); this.vids.forEach((v) => v.pause()); },
   resume() {
-    if (!motion.on || !this.inView || reelPlayer.isOpen) return;
+    if (!motion.on || !this.inView || playerOpen()) return;
     const cur = this.vids.find((v) => v.classList.contains('is-on'));
     if (cur) { if (!cur.src) cur.src = srcFor(this.current(), this.wrap); const p = cur.play(); if (p && p.catch) p.catch(() => {}); }
     const nxt = this.vids.find((v) => v !== cur);
@@ -438,8 +446,9 @@ let actResume = () => {};
 // ScrollTrigger moves pinned sections in and out of their spacers on every refresh, and the
 // browser pauses any video that leaves the document. Restart whatever should be playing.
 function resumeVisibleVideos() {
-  if (!motion.on || reelPlayer.isOpen) return;
+  if (!motion.on || playerOpen()) return;
   heroReel.resume();
+  screeningRoom.resume();
   const vh = window.innerHeight, vw = window.innerWidth;
   lazyVideos.forEach((v) => {
     const r = v.getBoundingClientRect();
@@ -531,6 +540,15 @@ function setFormat(value) {
   const opt = Array.from(sel.options).find((o) => o.value === value || o.text === value);
   if (opt) sel.value = opt.value;
 }
+// a film from the screening room goes into the synopsis as a reference, without overwriting what the visitor wrote
+function setReference(title) {
+  const story = $('#f-story');
+  if (!story) return;
+  const line = `Reference: ${title}`;
+  const text = story.value.trim();
+  if (!text || /^Reference: [^\n]*$/.test(text)) story.value = line;
+  else if (!text.includes(line)) story.value = `${text}\n${line}`;
+}
 function goToBrief(focusName = true) {
   const target = $('#brief');
   if (!target) return;
@@ -553,6 +571,7 @@ function initBrief() {
   $$('a[data-format]').forEach((a) => a.addEventListener('click', (e) => {
     e.preventDefault();
     setFormat(a.dataset.format);
+    if (a.dataset.reference) setReference(a.dataset.reference);
     goToBrief();
   }));
 
@@ -698,8 +717,7 @@ const reelPlayer = {
     if (!this.dlg || this.isOpen) return;
     this.opener = opener;
     this.isOpen = true;
-    heroReel.pause();
-    lazyVideos.forEach((v) => v.pause());
+    pauseBackground();
     const portrait = window.innerHeight > window.innerWidth * 1.05;
     this.dlg.classList.toggle('is-portrait', portrait);
     const size = portrait ? 'portrait' : (window.innerWidth * Math.min(window.devicePixelRatio || 1, 2) > 1500 ? '1080' : '720');
@@ -722,8 +740,7 @@ const reelPlayer = {
       this.dlg.close();
       this.isOpen = false;
       root.style.overflow = '';
-      heroReel.resume();
-      lazyVideos.forEach((v) => { if (v.__inView) playVideo(v); });
+      resumeBackground();
       if (this.opener) this.opener.focus({ preventScroll: true });
     };
     if (reduced) { finish(); return; }
@@ -731,6 +748,271 @@ const reelPlayer = {
   },
   play() { const p = this.v.play(); if (p && p.catch) p.catch(() => {}); this.toggle.dataset.paused = 'false'; this.toggle.setAttribute('aria-label', 'Pause the reel'); },
   pause() { this.v.pause(); this.toggle.dataset.paused = 'true'; this.toggle.setAttribute('aria-label', 'Play the reel'); },
+  sync() {
+    const d = this.v.duration || 0;
+    if (d) this.scrub.value = String(Math.round((this.v.currentTime / d) * 1000));
+    this.tc.textContent = timecode(this.v.currentTime || 0);
+  },
+};
+
+/* ------------------------------------------------------------------ screening room: open films on one screen */
+// Every film here is by Blender Studio (© Blender Foundation, Creative Commons). None of it is Jinnx work,
+// and the credit line travels with the film everywhere it shows: the screen plate, the HUD and the player.
+const FILM = Object.fromEntries(FILMS.map((f) => [f.id, f]));
+const PEERTUBE = 'https://video.blender.org';
+const filmMedia = (id, kind) => `${CONFIG.media}films/${id}-${kind}${ext()}`;
+const filmImage = (id, kind) => `${CONFIG.media}films/${id}-${kind}.jpg`;
+const startLabel = (format) => `Start ${/^[aeiou]/i.test(format) ? 'an' : 'a'} ${format.toLowerCase()}`;
+const filmCredit = (f) => `${f.title} (${f.year}) · © Blender Foundation · ${f.licence.name}`;
+
+// while a full-screen player is open, the hero reel, the loops and the screen all wait
+const playerOpen = () => reelPlayer.isOpen || screeningPlayer.isOpen;
+function pauseBackground() {
+  heroReel.pause();
+  lazyVideos.forEach((v) => v.pause());
+  screeningRoom.pause();
+}
+function resumeBackground() {
+  if (playerOpen()) return;
+  heroReel.resume();
+  lazyVideos.forEach((v) => { if (v.__inView) playVideo(v); });
+  screeningRoom.resume();
+}
+
+const screeningRoom = {
+  id: FILMS[0].id, auto: true, hold: false, inView: false, video: null,
+  init() {
+    const sec = $('[data-screening]');
+    if (!sec) return;
+    this.sec = sec;
+    this.video = $('[data-screen-video]', sec);
+    this.buttons = $$('[data-film]', sec);
+    this.el = {
+      stage: $('[data-screen-stage]', sec),
+      plate: $('[data-screen-plate]', sec),
+      title: $('[data-screen-title]', sec),
+      note: $('[data-screen-note]', sec),
+      genre: $('[data-screen-genre]', sec),
+      runtime: $('[data-screen-runtime]', sec),
+      aspect: $('[data-screen-aspect]', sec),
+      forLabel: $('[data-screen-for]', sec),
+      fullRuntime: $('[data-screen-full-runtime]', sec),
+      cta: $('[data-screen-cta]', sec),
+    };
+    const v = this.video;
+    v.muted = true;
+    // until someone picks a film, each loop plays once and the programme moves on to the next
+    v.loop = false;
+    v.poster = filmImage(this.id, 'poster');
+    v.addEventListener('ended', () => {
+      if (this.auto && !this.hold) this.select(this.next(), false);
+      else { v.currentTime = 0; this.resume(); }
+    });
+    this.buttons.forEach((b) => b.addEventListener('click', () => this.select(b.dataset.film, true)));
+    const list = $('.programme', sec);
+    list.addEventListener('keydown', (e) => {
+      const keys = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 };
+      const i = this.buttons.indexOf(document.activeElement);
+      if (!(e.key in keys) || i < 0) return;
+      e.preventDefault();
+      this.buttons[(i + keys[e.key] + this.buttons.length) % this.buttons.length].focus();
+    });
+    // reading the notes or the programme holds the current film on screen
+    const grid = $('.screening-grid', sec);
+    grid.addEventListener('pointerenter', () => { this.hold = true; });
+    grid.addEventListener('pointerleave', () => { this.hold = false; });
+    grid.addEventListener('focusin', () => { this.hold = true; });
+    grid.addEventListener('focusout', (e) => { if (!grid.contains(e.relatedTarget)) this.hold = false; });
+    $$('[data-screening-play]', sec).forEach((b) => b.addEventListener('click', () => screeningPlayer.open(this.id, 'clip', b)));
+    $$('[data-screening-full]', sec).forEach((b) => b.addEventListener('click', () => screeningPlayer.open(this.id, 'full', b)));
+    new IntersectionObserver((entries) => entries.forEach((e) => {
+      this.inView = e.isIntersecting;
+      if (this.inView) this.resume(); else this.pause();
+    }), { rootMargin: '120px 0px', threshold: 0.01 }).observe(v);
+    motion.onChange((on) => (on ? this.resume() : this.pause()));
+  },
+  next() {
+    const i = FILMS.findIndex((f) => f.id === this.id);
+    return FILMS[(i + 1) % FILMS.length].id;
+  },
+  select(id, byUser) {
+    const f = FILM[id];
+    if (!f || !this.video) return;
+    if (byUser) { this.auto = false; this.video.loop = true; }
+    const changed = id !== this.id;
+    this.id = id;
+    this.buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.film === id)));
+    // on small screens the programme scrolls sideways: bring the chosen ticket into view without moving the page
+    const list = this.buttons[0].closest('.programme');
+    const btn = this.buttons.find((b) => b.dataset.film === id);
+    if (list.scrollWidth > list.clientWidth + 1 && btn) {
+      const li = btn.parentElement;
+      // the list is positioned, so offsetLeft is measured from its own edge and ignores its scroll
+      list.scrollTo({ left: li.offsetLeft - parseFloat(getComputedStyle(list).paddingLeft || 0), behavior: reduced ? 'auto' : 'smooth' });
+    }
+    const el = this.el;
+    el.plate.textContent = `${filmCredit(f)} · excerpt`;
+    el.title.textContent = f.title;
+    el.note.textContent = f.note;
+    el.genre.textContent = f.genre;
+    el.runtime.textContent = f.runtime;
+    el.aspect.textContent = f.aspect;
+    el.forLabel.textContent = f.forLabel.toLowerCase();
+    el.fullRuntime.textContent = f.runtime;
+    el.stage.setAttribute('aria-label', `Play an excerpt of ${f.title}, with sound`);
+    el.cta.textContent = startLabel(f.format);
+    el.cta.dataset.format = f.format;
+    el.cta.dataset.reference = `${f.title} (Blender Studio, ${f.year})`;
+    this.sec.dataset.hud = `SC 05|Screening · ${f.title} · © Blender Foundation`;
+    hud.refresh(this.sec);
+    if (!changed) return;
+    // a hard cut: the new film's still lands at once, its loop takes over when it is ready
+    const v = this.video;
+    v.pause();
+    v.poster = filmImage(id, 'poster');
+    v.removeAttribute('src');
+    delete v.dataset.src;
+    v.load();
+    this.resume();
+  },
+  resume() {
+    const v = this.video;
+    if (!v || !motion.on || !this.inView || playerOpen()) return;
+    const want = filmMedia(this.id, 'loop');
+    if (v.dataset.src !== want) { v.dataset.src = want; v.src = want; }
+    const p = v.play();
+    if (p && p.catch) p.catch(() => {});
+  },
+  pause() { if (this.video) this.video.pause(); },
+};
+
+const screeningPlayer = {
+  isOpen: false, mode: 'clip', id: null, muted: false, iframe: null,
+  init() {
+    const dlg = $('#screening-player');
+    if (!dlg) return;
+    this.dlg = dlg;
+    this.v = $('[data-sp-video]', dlg);
+    this.frame = $('[data-sp-frame]', dlg);
+    this.title = $('[data-sp-title]', dlg);
+    this.credit = $('[data-sp-credit]', dlg);
+    this.toggle = $('[data-sp-toggle]', dlg);
+    this.sound = $('[data-sp-sound]', dlg);
+    this.scrub = $('[data-sp-scrub]', dlg);
+    this.tc = $('[data-sp-tc]', dlg);
+    this.modeBtn = $('[data-sp-mode]', dlg);
+    this.page = $('[data-sp-page]', dlg);
+    this.barsEls = $$('.reel-bar', dlg);
+    $('[data-sp-close]', dlg).addEventListener('click', () => this.close());
+    dlg.addEventListener('cancel', (e) => { e.preventDefault(); this.close(); });
+    dlg.addEventListener('click', (e) => { if (e.target === dlg) this.close(); });
+    this.toggle.addEventListener('click', () => (this.v.paused ? this.play() : this.pause()));
+    this.v.addEventListener('click', () => (this.v.paused ? this.play() : this.pause()));
+    this.v.addEventListener('timeupdate', () => this.sync());
+    this.v.addEventListener('ended', () => this.pause());
+    this.scrub.addEventListener('input', () => {
+      if (this.v.duration) this.v.currentTime = (this.scrub.value / 1000) * this.v.duration;
+      this.sync();
+    });
+    this.sound.addEventListener('click', () => { this.muted = !this.muted; this.v.muted = this.muted; this.syncSound(); });
+    this.modeBtn.addEventListener('click', () => this.setMode(this.mode === 'full' ? 'clip' : 'full', true));
+    dlg.addEventListener('keydown', (e) => {
+      if (e.key === ' ' && e.target === dlg && this.mode === 'clip') { e.preventDefault(); this.v.paused ? this.play() : this.pause(); }
+    });
+  },
+  open(id, mode, opener) {
+    const f = FILM[id];
+    if (!this.dlg || !f || this.isOpen) return;
+    this.id = id;
+    this.opener = opener;
+    this.isOpen = true;
+    pauseBackground();
+    this.title.textContent = f.title;
+    this.page.href = f.page;
+    this.dlg.style.setProperty('--ar', String(f.ar));
+    this.dlg.showModal();
+    root.style.overflow = 'hidden';
+    this.setMode(mode, false);
+    if (!reduced) gsap.fromTo(this.barsEls, { scaleY: 1 }, { scaleY: 0, transformOrigin: (i) => (i ? '50% 100%' : '50% 0%'), duration: 0.75, ease: 'expo.inOut' });
+    else gsap.set(this.barsEls, { scaleY: 0 });
+    (mode === 'full' ? this.modeBtn : this.toggle).focus({ preventScroll: true });
+  },
+  setMode(mode, fromButton) {
+    const f = FILM[this.id];
+    this.mode = mode;
+    const full = mode === 'full';
+    this.dlg.classList.toggle('is-full', full);
+    this.credit.textContent = ` · ${f.year} · © Blender Foundation · ${f.licence.name} · ${full ? 'full film from video.blender.org' : 'excerpt'}`;
+    this.modeBtn.textContent = full ? 'Back to the excerpt' : `Watch the full film · ${f.runtime}`;
+    if (full) {
+      this.pause();
+      // the embed is created on demand, so Blender's server is only contacted when someone asks for the film
+      if (!this.iframe) {
+        const ifr = document.createElement('iframe');
+        ifr.className = 'sp-embed';
+        ifr.title = `${f.title}, the full film, playing from Blender's video server`;
+        ifr.allow = 'autoplay; fullscreen; picture-in-picture';
+        ifr.allowFullscreen = true;
+        ifr.src = `${PEERTUBE}/videos/embed/${f.peertube}?autoplay=1&title=0&warningTitle=0&peertubeLink=0&p2p=0`;
+        // the embedded player can take focus as it loads, which would swallow Escape; hand it back to our controls
+        ifr.addEventListener('load', () => { if (document.activeElement === ifr) this.modeBtn.focus({ preventScroll: true }); }, { once: true });
+        this.frame.appendChild(ifr);
+        this.iframe = ifr;
+      }
+    } else {
+      this.removeEmbed();
+      const want = filmMedia(this.id, 'clip');
+      this.v.poster = filmImage(this.id, 'still');
+      if (this.v.dataset.src !== want) { this.v.dataset.src = want; this.v.src = want; }
+      try { this.v.currentTime = 0; } catch (e) { /* metadata not loaded yet: it starts at 0 anyway */ }
+      this.play();
+    }
+    if (fromButton) this.modeBtn.focus({ preventScroll: true });
+  },
+  removeEmbed() {
+    // removing the frame is what stops the full film
+    if (this.iframe) { this.iframe.remove(); this.iframe = null; }
+  },
+  close() {
+    if (!this.isOpen) return;
+    const finish = () => {
+      this.pause();
+      this.removeEmbed();
+      this.dlg.close();
+      this.dlg.classList.remove('is-full');
+      this.isOpen = false;
+      root.style.overflow = '';
+      resumeBackground();
+      if (this.opener) this.opener.focus({ preventScroll: true });
+    };
+    if (reduced) { finish(); return; }
+    gsap.to(this.barsEls, { scaleY: 1, duration: 0.45, ease: 'expo.in', onComplete: finish });
+  },
+  play() {
+    this.v.muted = this.muted;
+    const p = this.v.play();
+    if (p && p.catch) {
+      p.catch(() => {
+        // the browser would not start with sound: play silently and show the sound control as off
+        this.muted = true;
+        this.v.muted = true;
+        this.syncSound();
+        const q = this.v.play();
+        if (q && q.catch) q.catch(() => this.setPaused(true));
+      });
+    }
+    this.setPaused(false);
+    this.syncSound();
+  },
+  pause() { if (this.v) this.v.pause(); this.setPaused(true); },
+  setPaused(paused) {
+    this.toggle.dataset.paused = String(paused);
+    this.toggle.setAttribute('aria-label', paused ? 'Play the excerpt' : 'Pause the excerpt');
+  },
+  syncSound() {
+    this.sound.setAttribute('aria-pressed', String(this.muted));
+    this.sound.setAttribute('aria-label', this.muted ? 'Turn sound on' : 'Mute');
+  },
   sync() {
     const d = this.v.duration || 0;
     if (d) this.scrub.value = String(Math.round((this.v.currentTime / d) * 1000));
@@ -776,11 +1058,12 @@ function initCue() {
   // the cue follows what is actually under the pointer on every move, so it can never stay lit over
   // something else (after the reel closes, or when the page scrolls under a still pointer)
   let active = null;
-  const targetOf = (el) => (el && el.closest ? el.closest('.frame-btn, .hero-media') : null);
+  const targetOf = (el) => (el && el.closest ? el.closest('.frame-btn, .hero-media, .screen-stage') : null);
   const update = (t) => {
     if (t === active) return;
     active = t;
-    if (t) show(t.classList.contains('hero-media') ? 'Play reel' : 'Play'); else hide();
+    if (!t) { hide(); return; }
+    show(t.classList.contains('hero-media') ? 'Play reel' : t.classList.contains('screen-stage') ? 'Play excerpt' : 'Play');
   };
   window.addEventListener('pointermove', (e) => { xTo(e.clientX); yTo(e.clientY); update(targetOf(e.target)); }, { passive: true });
   window.addEventListener('scroll', () => update(null), { passive: true });
@@ -822,6 +1105,8 @@ async function boot() {
   initSlate();
   initBrief();
   reelPlayer.init();
+  screeningRoom.init();
+  screeningPlayer.init();
   initMenu();
   initCue();
   initCredits();
