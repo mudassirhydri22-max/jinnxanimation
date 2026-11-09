@@ -30,7 +30,7 @@ Node 18.20.8 or newer.
 3. **Form delivery.** By default "Send the brief" opens the visitor's email app with the brief filled in. To receive briefs directly, create a free form at [Formspree](https://formspree.io) or [Web3Forms](https://web3forms.com), copy `.env.example` to `.env`, and set `PUBLIC_FORM_ENDPOINT` to the form URL. On Vercel, add the same variable under Project Settings, Environment Variables.
 4. **Social image.** `public/og-image.jpg` (1200 x 630) is a still from the ember loop with the headline. Swap it for a frame of your own work when you have one.
 5. **Your own work.** The hero, title cards, studio samples and reel are original studio samples rendered for this build, and each one is labelled "studio sample". When you have client work, swap it in (below) and drop the labels for real projects.
-6. **The Screening room.** Its nine films are by Blender Studio, not Jinnx, shown under Creative Commons Attribution licences. Keep their credits and the note that they are not Jinnx work. When you have enough work of your own you can replace them or drop the section (remove `<Screening />` and `<ScreeningPlayer />` from `src/pages/index.astro` and the Screening links in `Chrome.astro` and `Credits.astro`).
+6. **The Screening room.** Its twelve films are by Blender Studio, not Jinnx, shown under Creative Commons Attribution licences. Keep their credits and the note that they are not Jinnx work. When you have enough work of your own you can replace them or drop the section (remove `<Screening />` and `<ScreeningPlayer />` from `src/pages/index.astro` and the Screening links in `Chrome.astro` and `Credits.astro`).
 
 ## Where the words live
 
@@ -39,6 +39,7 @@ Node 18.20.8 or newer.
 | Nav, letterbox bars, HUD, mobile menu, intro countdown | `src/components/Chrome.astro` |
 | Hero: headline, offer, format chips | `src/components/Hero.astro` |
 | Title cards that cut on scroll | `src/components/ActOne.astro` |
+| Everything we animate: the twelve kinds of work, each with an example | `src/components/Services.astro` |
 | Now showing: the three screens and their formats | `src/components/NowShowing.astro` |
 | Studio samples film strip | `src/components/Samples.astro` |
 | Screening room (open films by Blender Studio) | `src/components/Screening.astro`, titles and credits in `src/data/films.js` |
@@ -51,7 +52,9 @@ Node 18.20.8 or newer.
 | All styling (colour and type tokens at the top) | `src/styles/global.css` |
 | All motion and behaviour | `src/scripts/main.js` |
 
-Format names used by the chips and "Start a ... project" links must match an `<option>` in the form's Format list in `Poster.astro`.
+Format names used by the chips, the "Start a ... project" links and the "Start this" links in `Services.astro` must match an `<option>` in the form's Format list in `Poster.astro`.
+
+The page is light: sections sit on warm paper and black is kept for video, the film strip and the players. The colour tokens are at the top of `global.css`; a section turns light with the `.light` class (`.light--alt` for the second paper), and anything inside it that should stay black takes `.dark`.
 
 ## Videos
 
@@ -84,7 +87,7 @@ If you replace the reel, update `REEL_MARKS` in `src/scripts/main.js` (the secon
 
 ## Screening room
 
-Nine short films by Blender Studio (© Blender Foundation), released under Creative Commons Attribution: Spring, Sintel, Charge, Hero, Coffee Run, Sprite Fright, Caminandes 3: Llamigos, Glass Half and Big Buck Bunny. They are shown as examples of each format, with a credit and licence on every one, and the page says plainly that Jinnx did not make them.
+Twelve short films by Blender Studio, released under Creative Commons Attribution: Spring, Sintel, Charge, Wing It!, Hero, Coffee Run, Sprite Fright, The Daily Dweebs, Caminandes 3: Llamigos, Glass Half, Big Buck Bunny and Elephants Dream. Some of them also illustrate styles in Everything we animate. They are shown as examples of each format, with a credit and licence on every one, and the page says plainly that Jinnx did not make them.
 
 - The screen plays a silent six-second loop of each film; pick a title in the programme to cut to it.
 - "Play excerpt" opens a 24-second clip with sound in the player.

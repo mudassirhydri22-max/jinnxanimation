@@ -1,0 +1,76 @@
+---
+// Everything we animate: the core offer. Each kind of work shows an example: a studio
+// sample rendered for this site, a credited open film by Blender Studio, or (for logo
+// animation) a live sting animated in code on this page. Formats must match an <option>
+// in the brief's Format list (Poster.astro).
+import { films, holderOf } from '../data/films.js';
+const F = Object.fromEntries(films.map((f) => [f.id, f]));
+const SAMPLE_NAMES = { ink: 'Ink in water', words: 'Title burn', form: 'Chrome ring', vista: 'Lantern valley' };
+const services = [
+  { name: '2D animation', line: 'Hand-drawn and vector animation: characters, stories and cartoon gags.', format: '2D animation', film: 'hero' },
+  { name: '3D animation', line: 'Characters, worlds and camera moves, modelled, lit and rendered in 3D.', format: '3D animation', film: 'sprite' },
+  { name: 'Character animation', line: 'Characters with weight, timing and personality, in 2D or 3D.', format: 'Character animation', film: 'wingit' },
+  { name: 'Motion graphics', line: 'Shapes, type and textures that move with purpose.', format: 'Motion graphics', shot: 'ink' },
+  { name: 'Explainer videos', line: 'Your product, service or idea, made clear in about a minute.', format: 'Explainer', film: 'glass' },
+  { name: 'Book trailers', line: 'Readers feel the book before they open it.', format: 'Book trailer', shot: 'words' },
+  { name: 'Game trailers', line: 'Store-page and launch trailers that sell the world of your game.', format: 'Game trailer', film: 'charge' },
+  { name: 'Logo animation', line: 'Your logo brought to life as an intro, an outro or a sting.', format: 'Logo animation', logo: true },
+  { name: 'Product animation', line: '3D product shots, turntables and close-ups of the details.', format: 'Product promo', shot: 'form' },
+  { name: 'Social media videos', line: 'Short loops and vertical cuts made for every feed.', format: 'Social motion', film: 'coffee' },
+  { name: 'Illustration & key art', line: 'Covers, key art and illustrated scenes, still or moving.', format: 'Illustration', shot: 'vista' },
+  { name: 'Short films & series', line: 'Pilots, episodes and short films, from script to final cut.', format: 'Short film or series', film: 'dweebs' },
+];
+const pad = (n) => String(n).padStart(2, '0');
+const tagFor = (s) => s.logo ? 'Live · animated in code on this page'
+  : s.shot ? `Studio sample · ${SAMPLE_NAMES[s.shot]}`
+  : `Example: ${F[s.film].title} · © ${holderOf(F[s.film])} · ${F[s.film].licence.name}`;
+---
+<section class="services light" id="services" aria-labelledby="services-title" data-hud="SC 03|Everything we animate">
+  <div class="wrap">
+    <header class="services-head">
+      <h2 id="services-title">Everything we animate</h2>
+      <div>
+        <p class="services-lead">2D or 3D, ten seconds or ten minutes, a logo or a whole series. Bring the idea; we take it from script and storyboard to the final cut, sized for every place it will play.</p>
+        <p class="services-note">Each kind of work has an example. Tiles marked <b>studio sample</b> were made for this site; the others are open films by Blender Studio, credited on the tile and shown to illustrate the style. They are not Jinnx work; full credits and licences are in the <a href="#screening">Screening room</a>.</p>
+      </div>
+    </header>
+
+    <ul class="service-grid">
+      {services.map((s, i) => (
+        <li class="svc">
+          <div class="svc-media">
+            {s.logo ? (
+              <div class="logo-sting" data-logo-sting aria-hidden="true">
+                <span class="ls-bar"></span>
+                <p class="ls-word"><span>J</span><span>I</span><span>N</span><span>N</span><span>X</span></p>
+                <p class="ls-sub">Animations</p>
+              </div>
+            ) : s.film ? (
+              <button class="svc-play" type="button" data-screening-open={s.film} aria-label={`Play an example of ${s.name.toLowerCase()}: an excerpt of ${F[s.film].title} by Blender Studio, with sound`}>
+                <video muted loop playsinline preload="none" poster={`/media/films/${s.film}-poster.jpg`} data-film-loop={s.film} aria-hidden="true"></video>
+                <span class="play-cue" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4 2.5v11l9-5.5z" fill="currentColor" /></svg>Play</span>
+              </button>
+            ) : (
+              <button class="svc-play" type="button" data-open-reel data-reel-shot={s.shot} aria-label={`Play an example of ${s.name.toLowerCase()}: ${SAMPLE_NAMES[s.shot]}, a studio sample, in the reel`}>
+                <video muted loop playsinline preload="none" poster={`/media/${s.shot}-poster.jpg`} data-shot={s.shot} aria-hidden="true"></video>
+                <span class="play-cue" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4 2.5v11l9-5.5z" fill="currentColor" /></svg>Play</span>
+              </button>
+            )}
+            <span class="svc-tag">{tagFor(s)}</span>
+          </div>
+          <h3><span class="svc-no" aria-hidden="true">{pad(i + 1)}</span>{s.name}</h3>
+          <p>{s.line}</p>
+          <a class="link-arrow" href="#brief" data-format={s.format}>Start this<span class="sr-only">: {s.name}</span></a>
+        </li>
+      ))}
+    </ul>
+
+    <div class="services-cta">
+      <p>Not on the list? Ask us. If it can be animated, we can make it.</p>
+      <a class="btn btn-amber" href="#brief" data-format="Something else">
+        Start a project
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h10.5M8.5 4 12.5 8l-4 4" stroke="currentColor" stroke-width="1.7" fill="none" /></svg>
+      </a>
+    </div>
+  </div>
+</section>

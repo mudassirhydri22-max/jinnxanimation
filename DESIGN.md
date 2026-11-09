@@ -155,14 +155,14 @@ components:
 
 **Creative North Star: "Coming Attractions"**
 
-The whole site is a theatrical trailer for the studio. The ground is projection black, the page sits between true-black letterbox bars that carry the navigation above and a burnt-in timecode below, and the story is told in title cards that hard-cut on scroll. Type is projector white set in condensed billing-block caps; marquee amber is the single action colour and is allowed to flood whole fields, from a title card to the poster that holds the enquiry form. Footage is always the hero: video runs full bleed, and every piece of text that sits on it is protected by a black scrim.
+The whole site is a theatrical trailer for the studio. The hero plays on black; every section after it sits on warm daylight paper (the owner found the all-black page too dark), and the page sits between true-black letterbox bars that carry the navigation above and a burnt-in timecode below, and the story is told in title cards that hard-cut on scroll. Type is projector white set in condensed billing-block caps; marquee amber is the single action colour and is allowed to flood whole fields, from a title card to the poster that holds the enquiry form. Footage is always the hero: video runs full bleed, and every piece of text that sits on it is protected by a black scrim.
 
 Density changes with the edit. Held shots and title cards are sparse and huge, one statement per screen; the working sections (formats, process, the brief) are tighter, ruled with thin splice lines and organised in columns. Motion follows a trailer editor's grammar: hard cuts between states, slow camera pushes on held cards, expo-out arrivals, and nothing that bounces. Film grain lies over everything like a print. Corners are square throughout, because a frame, a slate and a poster are rectangles.
 
 The direction explicitly refuses the category default of a showreel hero over a statement and a grid of thumbnails. Every device here comes from the cinema: leader countdown, letterbox, slate, film strip with edge codes, marquee, billing block, ticket stub.
 
 **Key Characteristics:**
-- Projection black ground with true-black letterbox bars fixed top and bottom.
+- Warm paper ground for page sections, black kept for the picture: hero video, shot cards, the film strip, the screen, the players, with true-black letterbox bars fixed top and bottom.
 - One action colour, marquee amber, used for actions and for whole title-card and poster fields.
 - Condensed uppercase display (Big Shoulders) for everything that is billed; a calm grotesk (Hanken Grotesk) for sentences; mono (Martian Mono) only for timecode and frame data.
 - Hard cuts, not fades; slow pushes on held cards; expo-out arrivals.
@@ -192,7 +192,9 @@ A nearly monochrome projection palette, warm black and warm white, with one satu
 ### Named Rules
 **The Marquee Rule.** Amber is the only chromatic colour in the interface. It marks what you can act on and the frames the edit wants you to stop on. No second accent; colour beyond amber comes from the footage itself.
 
-**The Outside-the-Picture Rule.** True black (#000) belongs to the letterbox and to whatever sits behind video. Page sections use projection black so the bars always read as the edge of the frame.
+**The Outside-the-Picture Rule.** True black (#000) belongs to the letterbox and to whatever sits behind video. Page sections never use it, so the bars always read as the edge of the frame.
+
+**The Daylight Rule.** Page sections (title cards, Everything we animate, Now showing, Studio samples, Screening room, Process, credits) take the `.light` scope: Paper oklch(0.972 0.01 85) ground, alternating with Paper 2 oklch(0.94 0.014 82); Ink oklch(0.2 0.02 60) for text, Ink Dim oklch(0.37 0.02 62) for body copy, Ink Faint oklch(0.5 0.02 68) for metadata (5:1 on both papers); Rule oklch(0.84 0.014 78) for splice lines. Marquee amber stays the action colour for buttons and fields, but amber *text* on paper uses Amber Deep oklch(0.52 0.14 54) (5:1) through the `--accent` token. Anything that is part of the picture inside a light section (the film strip, the shot cards) takes `.dark` and keeps the original black palette. Plates on black inside light sections use the fixed `--on-dark` tokens.
 
 **The Footage Contrast Rule.** Small text over footage is projector white or projector dim, never faint, and holds 4.5:1 against the bright frames of every shot that can play behind it, not just the poster frame. Check it shot by shot whenever a clip is swapped.
 
@@ -293,6 +295,9 @@ Samples run on a true-black strip with sprocket perforations top and bottom and 
 ### Slate
 The process section's clapperboard: diagonal black and white sticks, a 2px white-ruled board in three cells (production, scene, take). The scene number is amber. On each new step the stick claps shut and reopens with expo-out.
 
+### Everything We Animate
+The offer, stated plainly: twelve kinds of work (2D, 3D, character animation, motion graphics, explainers, book and game trailers, logo animation, product animation, social, illustration, short films and series) in a three-column grid on paper. Each tile has a 16:9 example that loops in view: a studio sample (opens the reel), a credited Blender Studio film (opens the screening player with sound), or, for logo animation, a live GSAP sting of the wordmark (amber wipe, letters rise, hard cut to black, exit). A mono plate at the top of each tile says which it is. Every tile ends in a "Start this" link that sets the brief's format.
+
 ### Screening Room
 One cinema screen and a programme board. The screen plays a silent six-second loop of the selected film; until a visitor picks a title, each loop plays once and the programme advances (held while the pointer or focus is inside). Picking a title is a hard cut: the still lands at once and the loop takes over. The selected programme row turns amber with its number. A mono plate on the screen and the HUD carry the credit (title, year, © Blender Foundation, licence, excerpt), because these films are third-party work shown as examples. The player reuses the reel dialog: the excerpt plays with sound at the film's own aspect ratio, and "Watch the full film" swaps in Blender's own embed, created only on request.
 
@@ -302,7 +307,7 @@ The first visit opens on a leader countdown (crosshair, double ring, sweeping we
 ## Do's and Don'ts
 
 ### Do:
-- **Do** put the navigation and the timecode in true-black letterbox bars (#000) and keep page sections on projection black.
+- **Do** put the navigation and the timecode in true-black letterbox bars (#000) and keep page sections on daylight paper, with black only for the picture.
 - **Do** use marquee amber for every primary action and let it flood whole fields (a title card, the poster) when the edit needs a beat.
 - **Do** set titles, names, labels and buttons in condensed uppercase Big Shoulders and sentences in Hanken Grotesk sentence case.
 - **Do** keep mono for timecode, frame numbers, shot labels and edge codes only.

@@ -5,7 +5,7 @@ import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { SplitText } from 'gsap/SplitText';
 
-import { films as FILMS } from '../data/films.js';
+import { films as FILMS, holderOf } from '../data/films.js';
 
 gsap.registerPlugin(ScrollTrigger, SplitText);
 
@@ -123,9 +123,10 @@ function posterFor(shot, el) {
   return `${CONFIG.media}${shot}-poster${isPortrait(el) ? '-portrait' : ''}.jpg`;
 }
 function ensureSrc(v) {
+  const film = v.dataset.filmLoop;
   const shot = v.dataset.shot;
-  if (!shot) return;
-  const want = srcFor(shot, v);
+  if (!film && !shot) return;
+  const want = film ? filmMedia(film, 'loop') : srcFor(shot, v);
   if (v.dataset.src !== want) {
     v.dataset.src = want;
     v.src = want;
@@ -141,9 +142,9 @@ function playVideo(v) {
 const lazyVideos = new Set();
 let videoObserver = null;
 function initLazyVideos() {
-  const vids = $$('video[data-shot]').filter((v) => !v.closest('[data-reel]') && !v.closest('.act'));
+  const vids = $$('video[data-shot], video[data-film-loop]').filter((v) => !v.closest('[data-reel]') && !v.closest('.act'));
   vids.forEach((v) => {
-    v.poster = posterFor(v.dataset.shot, v);
+    v.poster = v.dataset.filmLoop ? filmImage(v.dataset.filmLoop, 'poster') : posterFor(v.dataset.shot, v);
     v.muted = true;
     v.loop = true;
     lazyVideos.add(v);
@@ -762,8 +763,8 @@ const FILM = Object.fromEntries(FILMS.map((f) => [f.id, f]));
 const PEERTUBE = 'https://video.blender.org';
 const filmMedia = (id, kind) => `${CONFIG.media}films/${id}-${kind}${ext()}`;
 const filmImage = (id, kind) => `${CONFIG.media}films/${id}-${kind}.jpg`;
-const startLabel = (format) => `Start ${/^[aeiou]/i.test(format) ? 'an' : 'a'} ${format.toLowerCase()}`;
-const filmCredit = (f) => `${f.title} (${f.year}) · © Blender Foundation · ${f.licence.name}`;
+const startLabel = (format) => `Start ${/^[aeiou]/i.test(format) ? 'an' : 'a'} ${/^\d/.test(format) ? format : format.toLowerCase()}`;
+const filmCredit = (f) => `${f.title} (${f.year}) · © ${holderOf(f)} · ${f.licence.name}`;
 
 // while a full-screen player is open, the hero reel, the loops and the screen all wait
 const playerOpen = () => reelPlayer.isOpen || screeningPlayer.isOpen;
@@ -863,7 +864,8 @@ const screeningRoom = {
     el.cta.textContent = startLabel(f.format);
     el.cta.dataset.format = f.format;
     el.cta.dataset.reference = `${f.title} (Blender Studio, ${f.year})`;
-    this.sec.dataset.hud = `SC 05|Screening · ${f.title} · © Blender Foundation`;
+    const sc = this.sec.dataset.hud.split('|')[0];
+    this.sec.dataset.hud = `${sc}|Screening · ${f.title} · © ${holderOf(f)}`;
     hud.refresh(this.sec);
     if (!changed) return;
     // a hard cut: the new film's still lands at once, its loop takes over when it is ready
@@ -919,6 +921,7 @@ const screeningPlayer = {
     dlg.addEventListener('keydown', (e) => {
       if (e.key === ' ' && e.target === dlg && this.mode === 'clip') { e.preventDefault(); this.v.paused ? this.play() : this.pause(); }
     });
+    $$('[data-screening-open]').forEach((b) => b.addEventListener('click', () => this.open(b.dataset.screeningOpen, 'clip', b)));
   },
   open(id, mode, opener) {
     const f = FILM[id];
@@ -942,7 +945,7 @@ const screeningPlayer = {
     this.mode = mode;
     const full = mode === 'full';
     this.dlg.classList.toggle('is-full', full);
-    this.credit.textContent = ` · ${f.year} · © Blender Foundation · ${f.licence.name} · ${full ? 'full film from video.blender.org' : 'excerpt'}`;
+    this.credit.textContent = ` · ${f.year} · © ${holderOf(f)} · ${f.licence.name} · ${full ? 'full film from video.blender.org' : 'excerpt'}`;
     this.modeBtn.textContent = full ? 'Back to the excerpt' : `Watch the full film · ${f.runtime}`;
     if (full) {
       this.pause();
@@ -1019,6 +1022,42 @@ const screeningPlayer = {
     this.tc.textContent = timecode(this.v.currentTime || 0);
   },
 };
+
+/* ------------------------------------------------------------------ logo animation tile: a live sting */
+// Amber wipes across, the wordmark rises letter by letter, holds, hard-cuts to black and leaves.
+// Only tweens (no class callbacks), so pausing at any time lands on a consistent frame.
+function initLogoSting() {
+  const el = $('[data-logo-sting]');
+  if (!el) return;
+  const letters = $$('.ls-word span', el);
+  const sub = $('.ls-sub', el);
+  const bar = $('.ls-bar', el);
+  const HOLD = 2.0; // the frame shown when motion is paused or reduced
+  const tl = gsap.timeline({ repeat: -1, repeatDelay: 0.5, paused: true });
+  // ground and type colours always change together, in one set, so they can never disagree
+  const BLACK = { '--ls-bg': 'var(--void)', '--ls-fg': 'var(--on-dark)' };
+  const AMBER = { '--ls-bg': 'var(--amber)', '--ls-fg': 'var(--amber-ink)' };
+  tl.set(el, BLACK, 0)
+    .set(bar, { scaleX: 0 }, 0)
+    .set(letters, { yPercent: 110 }, 0)
+    .set(sub, { opacity: 0, letterSpacing: '1.1em' }, 0)
+    .to(bar, { scaleX: 1, duration: 0.45, ease: 'expo.inOut' }, 0.15)
+    .set(el, AMBER, 0.6)
+    .set(bar, { scaleX: 0 }, 0.6)
+    .to(letters, { yPercent: 0, duration: 0.75, ease: 'expo.out', stagger: 0.05 }, 0.6)
+    .to(sub, { opacity: 1, letterSpacing: '0.42em', duration: 0.9, ease: 'expo.out' }, 0.9)
+    .set(el, BLACK, 2.7)
+    .to(letters, { yPercent: -110, duration: 0.45, ease: 'expo.in', stagger: 0.04 }, 3.7)
+    .to(sub, { opacity: 0, duration: 0.3 }, 3.75);
+  let inView = false;
+  const sync = () => {
+    if (reduced || !motion.on) { tl.pause(HOLD); return; }
+    if (inView && !playerOpen()) tl.play(); else tl.pause();
+  };
+  new IntersectionObserver((entries) => entries.forEach((e) => { inView = e.isIntersecting; sync(); }), { threshold: 0.2 }).observe(el);
+  motion.onChange(sync);
+  sync();
+}
 
 /* ------------------------------------------------------------------ scene selection menu */
 function initMenu() {
@@ -1107,6 +1146,7 @@ async function boot() {
   reelPlayer.init();
   screeningRoom.init();
   screeningPlayer.init();
+  initLogoSting();
   initMenu();
   initCue();
   initCredits();

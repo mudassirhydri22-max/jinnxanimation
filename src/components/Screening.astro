@@ -2,20 +2,24 @@
 // Screening room: open films by Blender Studio, screened as examples of each format.
 // None of this is Jinnx work, and the copy says so. The data (titles, licences, links)
 // lives in src/data/films.js; the media in public/media/films/.
-import { films, CLIP_SECONDS } from '../data/films.js';
+import { films, CLIP_SECONDS, holderOf } from '../data/films.js';
 const first = films[0];
 const pad = (n) => String(n).padStart(2, '0');
-const startLabel = (f) => `Start ${/^[aeiou]/i.test(f.format) ? 'an' : 'a'} ${f.format.toLowerCase()}`;
-const credit = (f) => `${f.title} (${f.year}) · © Blender Foundation · ${f.licence.name} · excerpt`;
-const by4 = films.filter((f) => f.licence.name === 'CC BY 4.0');
-const by3 = films.filter((f) => f.licence.name === 'CC BY 3.0');
+const startLabel = (f) => `Start ${/^[aeiou]/i.test(f.format) ? 'an' : 'a'} ${/^\d/.test(f.format) ? f.format : f.format.toLowerCase()}`;
+const credit = (f) => `${f.title} (${f.year}) · © ${holderOf(f)} · ${f.licence.name} · excerpt`;
+const words = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen'];
+const count = words[films.length] || String(films.length);
+// credits grouped by licence, newest licence first
+const byLicence = [...new Set(films.map((f) => f.licence.name))].sort().reverse()
+  .map((name) => ({ licence: films.find((f) => f.licence.name === name).licence, list: films.filter((f) => f.licence.name === name) }));
+const others = films.filter((f) => f.holder);
 ---
-<section class="screening" id="screening" aria-labelledby="screening-title" data-hud={`SC 05|Screening · ${first.title} · © Blender Foundation`} data-screening>
+<section class="screening light light--alt" id="screening" aria-labelledby="screening-title" data-hud={`SC 06|Screening · ${first.title} · © ${holderOf(first)}`} data-screening>
   <div class="wrap">
     <header class="screening-head">
       <h2 id="screening-title">Screening room</h2>
       <p class="screening-lead">
-        Open films, screened as examples. Nine shorts made by Blender Studio and released under Creative Commons.
+        Open films, screened as examples. {count[0].toUpperCase() + count.slice(1)} shorts made by Blender Studio and released under Creative Commons.
         <strong>We did not make them.</strong> Each one shows what a format can look like, so you can point at a film and tell us &ldquo;like that&rdquo;.
       </p>
     </header>
@@ -58,9 +62,8 @@ const by3 = films.filter((f) => f.licence.name === 'CC BY 3.0');
     </div>
 
     <p class="screening-credits">
-      Films &copy; Blender Foundation, made by <a href="https://studio.blender.org/" rel="noopener" target="_blank">Blender Studio</a>.
-      {by4.map((f, i) => <>{i > 0 && ', '}<a href={f.page} rel="noopener" target="_blank">{f.title}</a></>)} under <a href={by4[0].licence.url} rel="noopener license" target="_blank">CC BY 4.0</a>;
-      {' '}{by3.map((f, i) => <>{i > 0 && ', '}<a href={f.page} rel="noopener" target="_blank">{f.title}</a></>)} under <a href={by3[0].licence.url} rel="noopener license" target="_blank">CC BY 3.0</a>.
+      Films &copy; Blender Foundation, made by <a href="https://studio.blender.org/" rel="noopener" target="_blank">Blender Studio</a>{others.map((f) => <> ({f.title} &copy; {holderOf(f)})</>)}.
+      {byLicence.map((g, gi) => <>{gi > 0 && '; '}{g.list.map((f, i) => <>{i > 0 && ', '}<a href={f.page} rel="noopener" target="_blank">{f.title}</a></>)} under <a href={g.licence.url} rel="noopener license" target="_blank">{g.licence.name}</a></>)}.
       The clips here are short excerpts, cut and re-encoded for the web; full films play from Blender&rsquo;s own video server.
       Jinnx Animations is not affiliated with Blender Studio, and Blender Studio does not endorse us.
     </p>

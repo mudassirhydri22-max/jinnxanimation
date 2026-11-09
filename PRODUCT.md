@@ -26,7 +26,7 @@ Jinnx Animations is an animation and illustration studio. It makes graphics, ill
 
 ## Positioning
 
-Undecided. The owner has not stated a differentiator beyond the offer itself. Do not invent one (no speed, price or quality claims).
+The owner's core message: Jinnx can animate any kind of work (2D, 3D, motion graphics, explainers, trailers, logos and more) and takes it from idea to final cut. Say that plainly and early. Beyond that offer there is still no stated differentiator; do not invent one (no speed, price or quality claims).
 
 ## Operating Context
 

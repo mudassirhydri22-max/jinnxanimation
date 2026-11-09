@@ -6,10 +6,12 @@
    Media for each film lives in public/media/films/ (built by render/films/build_films.sh):
    NAME-loop(.av1).mp4, NAME-poster.jpg, NAME-clip(.av1).mp4, NAME-still.jpg.
    `peertube` is the film's ID on video.blender.org, Blender's own video server, used for the
-   full-film embed. `page` is the film's official page on studio.blender.org. */
+   full-film embed. `page` is the film's official page. `holder` is the copyright holder named in
+   the credit (Blender Foundation unless set). */
 
 const BY4 = { name: 'CC BY 4.0', url: 'https://creativecommons.org/licenses/by/4.0/' };
 const BY3 = { name: 'CC BY 3.0', url: 'https://creativecommons.org/licenses/by/3.0/' };
+const BY25 = { name: 'CC BY 2.5', url: 'https://creativecommons.org/licenses/by/2.5/' };
 
 export const films = [
   {
@@ -34,6 +36,13 @@ export const films = [
     licence: BY4, page: 'https://studio.blender.org/projects/charge/', peertube: '04da454b-9893-4184-98f3-248d00625efe',
   },
   {
+    id: 'wingit', title: 'Wing It!', year: 2023, runtime: '3:58', aspect: '16:9', ar: 16 / 9,
+    genre: 'Slapstick comedy, 3D',
+    note: 'An uptight engineer gets an unwelcome visit from an eager wannabe pilot, and a home-made rocket takes them both for a ride.',
+    format: 'Character animation', forLabel: 'Character animation',
+    licence: BY4, page: 'https://studio.blender.org/projects/wing-it/', peertube: 'bd0084a5-1d26-4816-ab5e-1bad9e2fb990',
+  },
+  {
     id: 'hero', title: 'Hero', year: 2018, runtime: '3:57', aspect: '2.39:1', ar: 2.39,
     genre: 'Hand-drawn 2D action',
     note: 'A showcase for Grease Pencil, the tools for drawing and animating in 2D inside Blender.',
@@ -53,6 +62,13 @@ export const films = [
     note: 'Rowdy teenagers trek into a quiet forest and meet the mushroom sprites who live there.',
     format: 'Key art', forLabel: 'Characters and key art',
     licence: BY4, page: 'https://studio.blender.org/projects/sprite-fright/', peertube: 'a69d68a5-a0e0-4a80-9d66-49f093c97aaf',
+  },
+  {
+    id: 'dweebs', title: 'The Daily Dweebs', year: 2017, runtime: '1:00', aspect: '16:9', ar: 16 / 9,
+    genre: 'Cartoon series pilot, 3D',
+    note: 'The pilot for a planned series about Dixey the pet and his shenanigans in 1950s American suburbia.',
+    format: 'Short film or series', forLabel: 'Series pilots',
+    licence: BY4, page: 'https://video.blender.org/videos/watch/7b2eff2a-35f2-4403-9d88-d0dd6e4b5ba1', peertube: '7b2eff2a-35f2-4403-9d88-d0dd6e4b5ba1',
   },
   {
     id: 'llamigos', title: 'Caminandes 3: Llamigos', year: 2016, runtime: '2:30', aspect: '16:9', ar: 16 / 9,
@@ -75,6 +91,15 @@ export const films = [
     format: 'Illustrated book', forLabel: 'Picture-book stories',
     licence: BY3, page: 'https://studio.blender.org/projects/big-buck-bunny/', peertube: 'bf1f3fb5-b119-4f9f-9930-8e20e892b898',
   },
+  {
+    id: 'elephants', title: 'Elephants Dream', year: 2006, runtime: '10:54', aspect: '16:9', ar: 16 / 9,
+    genre: 'Surreal sci-fi, 3D',
+    note: 'Two men wander an endless, shifting machine. The very first open movie, made in 2006.',
+    format: '3D animation', forLabel: 'Surreal 3D worlds',
+    holder: 'Netherlands Media Art Institute and Blender Foundation',
+    licence: BY25, page: 'https://studio.blender.org/projects/elephants-dream/', peertube: 'cccc3e60-0291-4ecc-aa56-39b2e2c7d0d5',
+  },
 ];
 
 export const CLIP_SECONDS = 24;
+export const holderOf = (f) => f.holder || 'Blender Foundation';

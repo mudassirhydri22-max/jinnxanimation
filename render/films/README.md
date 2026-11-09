@@ -1,6 +1,6 @@
 # Screening room films
 
-The Screening room on the site shows nine short films by **Blender Studio** (© Blender Foundation) as examples of the formats Jinnx makes. **None of them is Jinnx work**, and the site says so in the section intro, on the screen plate, in the bottom bar, in the player and in the footer.
+The Screening room on the site shows twelve short films by **Blender Studio** (© Blender Foundation; Elephants Dream © Netherlands Media Art Institute and Blender Foundation) as examples of the formats Jinnx makes. **None of them is Jinnx work**, and the site says so in the section intro, on the screen plate, in the bottom bar, in the player and in the footer.
 
 Every film is released under a Creative Commons Attribution licence, which allows reuse, including commercial use, as long as the film is credited, the licence is linked, changes are noted and no endorsement is implied. The section's credits paragraph covers all four points. Keep it if you change the films.
 
@@ -15,8 +15,11 @@ Every film is released under a Creative Commons Attribution licence, which allow
 | 07 | Caminandes 3: Llamigos | 2016 | CC BY 3.0 | [studio.blender.org/projects/caminandes-3](https://studio.blender.org/projects/caminandes-3/) | video.blender.org, 1920x1080 |
 | 08 | Glass Half | 2015 | CC BY 4.0 | [studio.blender.org/projects/glass-half](https://studio.blender.org/projects/glass-half/) | video.blender.org, 1920x1080 |
 | 09 | Big Buck Bunny | 2008 | CC BY 3.0 | [studio.blender.org/projects/big-buck-bunny](https://studio.blender.org/projects/big-buck-bunny/) | download.blender.org, 1920x1080 (2013 "sunflower" edition) |
+| 10 | Wing It! | 2023 | CC BY 4.0 | [studio.blender.org/projects/wing-it](https://studio.blender.org/projects/wing-it/) | video.blender.org, 1920x1080 |
+| 11 | The Daily Dweebs | 2017 | CC BY 4.0 | [video.blender.org](https://video.blender.org/videos/watch/7b2eff2a-35f2-4403-9d88-d0dd6e4b5ba1) | video.blender.org, 1920x1080 |
+| 12 | Elephants Dream | 2006 | CC BY 2.5 | [studio.blender.org/projects/elephants-dream](https://studio.blender.org/projects/elephants-dream/) | video.blender.org, 1280x720 |
 
-Each licence was checked on the film's Wikimedia Commons file page, and against the end credits where the film states it (Charge, Sprite Fright, Big Buck Bunny). Cosmos Laundromat is left out because Commons lists it as CC BY-SA.
+Each licence was checked on the film's Wikimedia Commons file page, and against the end credits where the film states it (Charge, Sprite Fright, Big Buck Bunny, Wing It!). Left out: Cosmos Laundromat and Caminandes 2 (Commons lists them as CC BY-SA), and Agent 327: Operation Barbershop (based on Martin Lodewijk's comic characters, with no licence stated for the film).
 
 ## Where things live
 
