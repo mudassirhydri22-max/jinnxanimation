@@ -2,6 +2,7 @@
 # source: peertube:UUID:HEIGHT (video.blender.org API), a direct URL, or zip:URL (archive holding one video).
 # loop_start: 6-second silent loop for the card (cropped to 16:9).
 # clip_start / clip_len: the excerpt with sound that plays in the screening-room player.
+# precrop (optional): an ffmpeg crop (w:h:x:y) that removes letterbox bars baked into the source.
 spring	peertube:3d95fb3d-c866-42c8-9db1-fe82f48ccb95:804	70.5	50	24
 sintel	https://download.blender.org/durian/movies/Sintel.2010.1080p.mkv	312	304	24
 charge	peertube:04da454b-9893-4184-98f3-248d00625efe:1080	80.8	58	24
@@ -14,3 +15,9 @@ bbb	zip:https://download.blender.org/demo/movies/BBB/bbb_sunflower_1080p_30fps_n
 wingit	peertube:bd0084a5-1d26-4816-ab5e-1bad9e2fb990:1080	89	78	24
 dweebs	peertube:7b2eff2a-35f2-4403-9d88-d0dd6e4b5ba1:1080	41	6	24
 elephants	peertube:cccc3e60-0291-4ecc-aa56-39b2e2c7d0d5:720	39	38	24
+sinteltrailer	https://download.blender.org/durian/trailer/sintel_trailer-1080p.mp4	24	0	52	1920:818:0:130
+bbbtrailer	https://download.blender.org/peach/trailer/trailer_1080p.mov	13.6	0	33
+tos	peertube:8533ea43-4271-4a57-9694-e9d0b35e1aa1:800	289	84	24
+singularity	peertube:1ba07bbb-1456-4293-99a6-833fa450eda0:1080	152	150	24
+cosmos	peertube:f507dfdc-e73e-45a4-9778-d758cbe1ce96:804	576	516	24
+overgrown	peertube:7ad3cbee-fe5f-41c2-93ea-b108986939f4:1080	22	0	50

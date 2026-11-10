@@ -261,7 +261,7 @@ html { scrollbar-color: var(--line) var(--void); scrollbar-width: thin; }
 .brand { display: inline-flex; align-items: baseline; gap: 0.4em; text-decoration: none; margin-right: auto; }
 .brand-word { font-family: var(--font-display); font-weight: 800; font-size: 1.6rem; letter-spacing: 0.04em; text-transform: uppercase; line-height: 1; }
 .brand-sub { font-family: var(--font-display); font-weight: 400; font-size: 1.05rem; letter-spacing: 0.24em; text-transform: uppercase; color: var(--screen-dim); }
-.nav { display: flex; gap: var(--s-5); }
+.nav { display: flex; gap: clamp(var(--s-3), 1.6vw, var(--s-5)); }
 .nav a {
   font-family: var(--font-display); font-weight: 600; font-size: 1.05rem; letter-spacing: 0.1em;
   text-transform: uppercase; text-decoration: none; color: var(--screen-dim); position: relative; padding-block: 0.4em;
@@ -616,6 +616,40 @@ html { scrollbar-color: var(--line) var(--void); scrollbar-width: thin; }
 .ls-sub {
   position: relative; margin-top: 0.55em; margin-right: -0.42em; color: var(--ls-fg, var(--on-dark));
   font-family: var(--font-display); font-weight: 300; font-size: clamp(0.8rem, 0.6rem + 0.6vw, 1.1rem); letter-spacing: 0.42em; text-transform: uppercase;
+}
+
+/* --------------------------------------------------------------------------
+   Coming attractions: trailers, a teaser and cinematic shorts (Blender Studio, credited)
+   -------------------------------------------------------------------------- */
+.attractions { padding-block: var(--s-9); }
+.attractions-head { display: grid; gap: var(--s-4); margin-bottom: var(--s-7); }
+.attractions-lead { font-size: var(--step-1); line-height: 1.4; color: var(--screen-dim); max-width: 54ch; text-wrap: pretty; }
+.attractions-lead strong { color: var(--screen); font-weight: 600; }
+.attraction-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-8) clamp(var(--s-5), 3vw, var(--s-7)); }
+.attraction { display: grid; gap: var(--s-3); align-content: start; min-width: 0; }
+.attraction--feature { grid-column: 1 / -1; }
+.attraction-media { position: relative; aspect-ratio: 16 / 9; background: var(--void); overflow: hidden; }
+.attraction--feature .attraction-media { aspect-ratio: 2.39 / 1; }
+.attraction-kind {
+  position: absolute; left: var(--s-3); top: var(--s-3); z-index: 2; pointer-events: none;
+  font-family: var(--font-mono); font-stretch: 87.5%; font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase;
+  background: var(--amber); color: var(--amber-ink); padding: 0.35em 0.6em;
+}
+.attraction-credit { font-family: var(--font-mono); font-stretch: 87.5%; font-size: 0.68rem; line-height: 1.5; letter-spacing: 0.06em; text-transform: uppercase; color: var(--screen-faint); }
+.attraction-credit a { color: var(--screen-dim); }
+.attraction-credit a:hover, .attraction-credit a:focus-visible { color: var(--accent); }
+.attraction h3 { display: grid; gap: 0.3em; margin-top: var(--s-2); font-family: var(--font-display); font-weight: 700; font-size: var(--step-3); line-height: 0.9; text-transform: uppercase; }
+.attraction--feature h3 { font-size: var(--step-4); }
+.attraction-type { font-family: var(--font-mono); font-stretch: 87.5%; font-weight: 400; font-size: 0.74rem; line-height: 1; letter-spacing: 0.1em; color: var(--accent); }
+.attraction-note { color: var(--screen-dim); max-width: 54ch; text-wrap: pretty; }
+.attraction-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-3) var(--s-5); margin-top: var(--s-2); }
+.attraction-actions .btn .dur { color: inherit; opacity: 0.75; }
+.attractions-fine { margin-top: var(--s-7); max-width: 86ch; font-size: var(--step--1); color: var(--screen-faint); text-wrap: pretty; }
+@media (max-width: 900px) {
+  .attractions { padding-block: var(--s-8); }
+  .attraction-grid { grid-template-columns: minmax(0, 1fr); gap: var(--s-7); }
+  .attraction--feature .attraction-media { aspect-ratio: 16 / 9; }
+  .attraction--feature h3 { font-size: var(--step-3); }
 }
 
 /* --------------------------------------------------------------------------

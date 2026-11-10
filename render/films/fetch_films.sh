@@ -10,14 +10,14 @@ cd "$(dirname "$0")"
 SRC="${SRC:-src}"
 mkdir -p "$SRC"
 
-peertube_url() { # uuid height -> download url
+peertube_urls() { # uuid height -> the download url, then the direct file url as a fallback
   curl -fsS "https://video.blender.org/api/v1/videos/$1" | python3 -c '
 import json, sys
 v = json.load(sys.stdin); want = int(sys.argv[1])
 files = list(v.get("files") or [])
 for p in v.get("streamingPlaylists") or []: files += p.get("files", [])
 f = next(f for f in files if f["resolution"]["id"] == want)
-print(f.get("fileDownloadUrl") or f["fileUrl"])' "$2"
+print(f.get("fileDownloadUrl") or f["fileUrl"]); print(f["fileUrl"])' "$2"
 }
 
 grep -v '^#' films.tsv | while IFS=$'\t' read -r name source _; do
@@ -26,8 +26,12 @@ grep -v '^#' films.tsv | while IFS=$'\t' read -r name source _; do
   case "$source" in
     peertube:*)
       IFS=: read -r _ uuid height <<<"$source"
-      url=$(peertube_url "$uuid" "$height")
-      curl -fSL --progress-bar -o "$SRC/$name.mp4" "$url" ;;
+      # some videos have the download button switched off; their direct file still serves
+      ok=""
+      for url in $(peertube_urls "$uuid" "$height"); do
+        if curl -fSL --progress-bar -o "$SRC/$name.mp4" "$url"; then ok=1; break; fi
+      done
+      [ -n "$ok" ] || { rm -f -- "$SRC/$name.mp4"; echo "failed $name"; continue; } ;;
     zip:*)
       tmp=$(mktemp -d)
       curl -fSL --progress-bar -o "$tmp/a.zip" "${source#zip:}"

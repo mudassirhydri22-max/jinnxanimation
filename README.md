@@ -42,6 +42,7 @@ Node 18.20.8 or newer.
 | Everything we animate: the twelve kinds of work, each with an example | `src/components/Services.astro` |
 | Now showing: the three screens and their formats | `src/components/NowShowing.astro` |
 | Studio samples film strip | `src/components/Samples.astro` |
+| Coming attractions: trailers, a teaser and cinematic shorts | `src/components/Attractions.astro`, data in `src/data/films.js` (`attractions`) |
 | Screening room (open films by Blender Studio) | `src/components/Screening.astro`, titles and credits in `src/data/films.js` |
 | Screening room player | `src/components/ScreeningPlayer.astro` |
 | From script to screen (slate + steps) | `src/components/Process.astro` |
@@ -87,7 +88,9 @@ If you replace the reel, update `REEL_MARKS` in `src/scripts/main.js` (the secon
 
 ## Screening room
 
-Twelve short films by Blender Studio, released under Creative Commons Attribution: Spring, Sintel, Charge, Wing It!, Hero, Coffee Run, Sprite Fright, The Daily Dweebs, Caminandes 3: Llamigos, Glass Half, Big Buck Bunny and Elephants Dream. Some of them also illustrate styles in Everything we animate. They are shown as examples of each format, with a credit and licence on every one, and the page says plainly that Jinnx did not make them.
+Twelve short films by Blender Studio, released under Creative Commons Attribution: Spring, Sintel, Charge, Wing It!, Hero, Coffee Run, Sprite Fright, The Daily Dweebs, Caminandes 3: Llamigos, Glass Half, Big Buck Bunny and Elephants Dream. Some of them also illustrate styles in Everything we animate.
+
+Coming attractions adds trailers and cinematic work from the same studio: the Overgrown feature-film teaser (2026, CC BY-SA 4.0), the official Sintel and Big Buck Bunny trailers (CC BY 3.0), and excerpts of Tears of Steel (CC BY 3.0), Singularity and Cosmos Laundromat (CC BY 4.0). Trailers play whole in the player; the shorts play a 24-second excerpt and offer the full film from video.blender.org. They are shown as examples of each format, with a credit and licence on every one, and the page says plainly that Jinnx did not make them.
 
 - The screen plays a silent six-second loop of each film; pick a title in the programme to cut to it.
 - "Play excerpt" opens a 24-second clip with sound in the player.

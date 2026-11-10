@@ -5,7 +5,7 @@ import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { SplitText } from 'gsap/SplitText';
 
-import { films as FILMS, holderOf } from '../data/films.js';
+import { films as FILMS, attractions as ATTRACTIONS, holderOf } from '../data/films.js';
 
 gsap.registerPlugin(ScrollTrigger, SplitText);
 
@@ -759,7 +759,7 @@ const reelPlayer = {
 /* ------------------------------------------------------------------ screening room: open films on one screen */
 // Every film here is by Blender Studio (© Blender Foundation, Creative Commons). None of it is Jinnx work,
 // and the credit line travels with the film everywhere it shows: the screen plate, the HUD and the player.
-const FILM = Object.fromEntries(FILMS.map((f) => [f.id, f]));
+const FILM = Object.fromEntries([...FILMS, ...ATTRACTIONS].map((f) => [f.id, f]));
 const PEERTUBE = 'https://video.blender.org';
 const filmMedia = (id, kind) => `${CONFIG.media}films/${id}-${kind}${ext()}`;
 const filmImage = (id, kind) => `${CONFIG.media}films/${id}-${kind}.jpg`;
@@ -945,8 +945,11 @@ const screeningPlayer = {
     this.mode = mode;
     const full = mode === 'full';
     this.dlg.classList.toggle('is-full', full);
-    this.credit.textContent = ` · ${f.year} · © ${holderOf(f)} · ${f.licence.name} · ${full ? 'full film from video.blender.org' : 'excerpt'}`;
-    this.modeBtn.textContent = full ? 'Back to the excerpt' : `Watch the full film · ${f.runtime}`;
+    const whole = f.fullLabel || 'full film';
+    this.credit.textContent = ` · ${f.year} · © ${holderOf(f)} · ${f.licence.name} · ${full ? `${whole} from video.blender.org` : (f.clipLabel || 'excerpt')}`;
+    this.modeBtn.textContent = full ? 'Back to the excerpt' : `Watch the ${whole} · ${f.runtime}`;
+    // trailers play whole, so there is no full film to switch to
+    this.modeBtn.hidden = f.full === false || !f.peertube;
     if (full) {
       this.pause();
       // the embed is created on demand, so Blender's server is only contacted when someone asks for the film

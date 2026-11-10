@@ -1,6 +1,6 @@
 # Screening room films
 
-The Screening room on the site shows twelve short films by **Blender Studio** (© Blender Foundation; Elephants Dream © Netherlands Media Art Institute and Blender Foundation) as examples of the formats Jinnx makes. **None of them is Jinnx work**, and the site says so in the section intro, on the screen plate, in the bottom bar, in the player and in the footer.
+The Screening room and Coming attractions on the site show eighteen films, trailers and teasers by **Blender Studio** (© Blender Foundation; Elephants Dream © Netherlands Media Art Institute and Blender Foundation) as examples of the formats Jinnx makes. **None of them is Jinnx work**, and the site says so in the section intro, on the screen plate, in the bottom bar, in the player and in the footer.
 
 Every film is released under a Creative Commons Attribution licence, which allows reuse, including commercial use, as long as the film is credited, the licence is linked, changes are noted and no endorsement is implied. The section's credits paragraph covers all four points. Keep it if you change the films.
 
@@ -17,9 +17,15 @@ Every film is released under a Creative Commons Attribution licence, which allow
 | 09 | Big Buck Bunny | 2008 | CC BY 3.0 | [studio.blender.org/projects/big-buck-bunny](https://studio.blender.org/projects/big-buck-bunny/) | download.blender.org, 1920x1080 (2013 "sunflower" edition) |
 | 10 | Wing It! | 2023 | CC BY 4.0 | [studio.blender.org/projects/wing-it](https://studio.blender.org/projects/wing-it/) | video.blender.org, 1920x1080 |
 | 11 | The Daily Dweebs | 2017 | CC BY 4.0 | [video.blender.org](https://video.blender.org/videos/watch/7b2eff2a-35f2-4403-9d88-d0dd6e4b5ba1) | video.blender.org, 1920x1080 |
+| 13 | Overgrown (teaser) | 2026 | CC BY-SA 4.0 | [studio.blender.org/projects/overgrown](https://studio.blender.org/projects/overgrown/) | video.blender.org, 2578x1080 |
+| 14 | Sintel (official trailer) | 2010 | CC BY 3.0 | [studio.blender.org/projects/sintel](https://studio.blender.org/projects/sintel/) | download.blender.org, 1920x1080 |
+| 15 | Big Buck Bunny (official trailer) | 2008 | CC BY 3.0 | [studio.blender.org/projects/big-buck-bunny](https://studio.blender.org/projects/big-buck-bunny/) | download.blender.org, 1920x1080 |
+| 16 | Tears of Steel | 2012 | CC BY 3.0 | [studio.blender.org/projects/tears-of-steel](https://studio.blender.org/projects/tears-of-steel/) | video.blender.org, 1920x800 |
+| 17 | Singularity | 2026 | CC BY 4.0 | [studio.blender.org/projects/singularity](https://studio.blender.org/projects/singularity/) | video.blender.org, 2578x1080 |
+| 18 | Cosmos Laundromat | 2015 | CC BY 4.0 | [studio.blender.org/projects/cosmos-laundromat](https://studio.blender.org/projects/cosmos-laundromat/) | video.blender.org, 1920x804 |
 | 12 | Elephants Dream | 2006 | CC BY 2.5 | [studio.blender.org/projects/elephants-dream](https://studio.blender.org/projects/elephants-dream/) | video.blender.org, 1280x720 |
 
-Each licence was checked on the film's Wikimedia Commons file page, and against the end credits where the film states it (Charge, Sprite Fright, Big Buck Bunny, Wing It!). Left out: Cosmos Laundromat and Caminandes 2 (Commons lists them as CC BY-SA), and Agent 327: Operation Barbershop (based on Martin Lodewijk's comic characters, with no licence stated for the film).
+Each licence was checked on the film's Wikimedia Commons file page, and against the end credits where the film states it (Charge, Sprite Fright, Big Buck Bunny, Wing It!). Singularity, Cosmos Laundromat and the Overgrown teaser were checked against their own end cards ("Licensed as Creative Commons Attribution 4.0", "licensed as creative commons attribution 4.0", "Available as CC BY-SA 4.0"), which settle where Commons or video.blender.org disagree. Overgrown is share-alike, so its excerpt is shared under CC BY-SA 4.0 and the site says so. Left out: Caminandes 2 (CC BY-SA, not needed), Agent 327: Operation Barbershop (based on Martin Lodewijk's comic characters, with no licence stated for the film), and the Charge teaser (no licence stated).
 
 ## Where things live
 

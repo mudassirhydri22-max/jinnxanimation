@@ -101,5 +101,54 @@ export const films = [
   },
 ];
 
+/* Coming attractions: official trailers, a teaser and cinematic shorts, also by Blender Studio.
+   `kind` is shown on the card; `clipLabel` names what plays in the player; `full: false` hides the
+   full-film button when the clip already is the whole trailer. */
+const BYSA4 = { name: 'CC BY-SA 4.0', url: 'https://creativecommons.org/licenses/by-sa/4.0/' };
+export const attractions = [
+  {
+    id: 'overgrown', title: 'Overgrown', kind: 'Teaser', clipLabel: 'teaser excerpt', full: true, fullLabel: 'full teaser',
+    year: 2026, runtime: '1:21', clipRuntime: '0:50', aspect: '2.39:1', ar: 2.39,
+    note: 'The teaser for a feature film Blender Studio has in development: a raccoon and a small friend in an overgrown world.',
+    format: 'Short film or series', forLabel: 'Teasers for films and series',
+    holder: 'Blender Studio', licence: BYSA4, page: 'https://studio.blender.org/projects/overgrown/', peertube: '7ad3cbee-fe5f-41c2-93ea-b108986939f4',
+  },
+  {
+    id: 'sinteltrailer', title: 'Sintel', kind: 'Official trailer', clipLabel: 'official trailer', full: false,
+    year: 2010, runtime: '0:52', clipRuntime: '0:52', aspect: '16:9', ar: 16 / 9,
+    note: 'Snow, a dragon and a quest, cut into 52 seconds: the grammar of a fantasy book trailer.',
+    format: 'Book trailer', forLabel: 'Fantasy book trailers',
+    licence: BY3, page: 'https://studio.blender.org/projects/sintel/',
+  },
+  {
+    id: 'bbbtrailer', title: 'Big Buck Bunny', kind: 'Official trailer', clipLabel: 'official trailer', full: false,
+    year: 2008, runtime: '0:33', clipRuntime: '0:33', aspect: '16:9', ar: 16 / 9,
+    note: '"One big rabbit. Three rodents. And one giant payback." Title cards and quick cuts, in 33 seconds.',
+    format: 'Book trailer', forLabel: "Children's book trailers",
+    licence: BY3, page: 'https://studio.blender.org/projects/big-buck-bunny/',
+  },
+  {
+    id: 'tos', title: 'Tears of Steel', kind: 'Cinematic short', clipLabel: 'excerpt', full: true,
+    year: 2012, runtime: '12:14', clipRuntime: '0:24', aspect: '2.40:1', ar: 2.4,
+    note: 'Live action meets CG robots and an airship over Amsterdam: visual effects made to sit in a real city.',
+    format: '3D animation', forLabel: 'CG and visual effects',
+    licence: BY3, page: 'https://studio.blender.org/projects/tears-of-steel/', peertube: '8533ea43-4271-4a57-9694-e9d0b35e1aa1',
+  },
+  {
+    id: 'singularity', title: 'Singularity', kind: 'Cinematic short', clipLabel: 'excerpt', full: true,
+    year: 2026, runtime: '6:31', clipRuntime: '0:24', aspect: '2.39:1', ar: 2.39,
+    note: 'A painterly space adventure: a small critter, a cosmic event and creatures made of light.',
+    format: '3D animation', forLabel: 'Cosmic, painterly visuals',
+    licence: BY4, page: 'https://studio.blender.org/projects/singularity/', peertube: '1ba07bbb-1456-4293-99a6-833fa450eda0',
+  },
+  {
+    id: 'cosmos', title: 'Cosmos Laundromat', kind: 'Cinematic short', clipLabel: 'excerpt', full: true,
+    year: 2015, runtime: '12:10', clipRuntime: '0:24', aspect: '2.39:1', ar: 2.39,
+    note: 'A sheep, a strange salesman and a jump between worlds. (The full film is rated 13+.)',
+    format: '3D animation', forLabel: 'Surreal, cinematic worlds',
+    licence: BY4, page: 'https://studio.blender.org/projects/cosmos-laundromat/', peertube: 'f507dfdc-e73e-45a4-9778-d758cbe1ce96',
+  },
+];
+
 export const CLIP_SECONDS = 24;
 export const holderOf = (f) => f.holder || 'Blender Foundation';

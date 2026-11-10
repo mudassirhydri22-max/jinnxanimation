@@ -1,0 +1,49 @@
+---
+// Coming attractions: official trailers, a feature-film teaser and cinematic shorts from
+// Blender Studio's open projects. Like the Screening room, none of this is Jinnx work: each
+// card carries its credit and licence. Data lives in src/data/films.js (attractions).
+import { attractions, holderOf } from '../data/films.js';
+const pad = (n) => String(n).padStart(2, '0');
+const startLabel = (f) => `Start ${/^[aeiou]/i.test(f.format) ? 'an' : 'a'} ${/^\d/.test(f.format) ? f.format : f.format.toLowerCase()}`;
+const playLabel = (f) => (f.kind === 'Cinematic short' ? 'Play excerpt' : `Play ${f.kind.toLowerCase()}`);
+const sa = attractions.filter((f) => f.licence.name.includes('SA'));
+---
+<section class="attractions light" id="trailers" aria-labelledby="attractions-title" data-hud="SC 06|Coming attractions">
+  <div class="wrap">
+    <header class="attractions-head">
+      <h2 class="marquee" id="attractions-title">Coming attractions</h2>
+      <p class="attractions-lead">
+        Trailers, a teaser and cinematic shorts from Blender Studio&rsquo;s open film projects: the kind of cut we make for books, games, films and launches.
+        <strong>They are examples, not Jinnx work</strong>, and each one is credited below its picture.
+      </p>
+    </header>
+
+    <ol class="attraction-grid">
+      {attractions.map((f, i) => (
+        <li class={`attraction${i === 0 ? ' attraction--feature' : ''}`}>
+          <div class="attraction-media">
+            <button class="svc-play" type="button" data-screening-open={f.id} aria-label={`${playLabel(f)}: ${f.title}, with sound`}>
+              <video muted loop playsinline preload="none" poster={`/media/films/${f.id}-poster.jpg`} data-film-loop={f.id} aria-hidden="true"></video>
+              <span class="play-cue" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4 2.5v11l9-5.5z" fill="currentColor" /></svg>{playLabel(f)}</span>
+            </button>
+            <span class="attraction-kind" aria-hidden="true">{pad(i + 1)} &middot; {f.kind}</span>
+          </div>
+          <p class="attraction-credit">{f.title} ({f.year}) &middot; &copy; {holderOf(f)} &middot; <a href={f.licence.url} rel="noopener license" target="_blank">{f.licence.name}</a> &middot; <a href={f.page} rel="noopener" target="_blank">official page</a></p>
+          <h3>{f.title}<span class="attraction-type">{f.kind} &middot; {f.year} &middot; {f.runtime}</span></h3>
+          <p class="attraction-note">{f.note}</p>
+          <div class="attraction-actions">
+            <button class="btn btn-amber btn-sm" type="button" data-screening-open={f.id}>
+              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z" fill="currentColor" /></svg>
+              {playLabel(f)} <span class="dur">{f.clipRuntime}</span>
+            </button>
+            <a class="link-arrow" href="#brief" data-format={f.format} data-reference={`${f.title} ${f.kind.toLowerCase()} (Blender Studio, ${f.year})`}>{startLabel(f)}</a>
+          </div>
+        </li>
+      ))}
+    </ol>
+
+    {sa.length > 0 && (
+      <p class="attractions-fine">{sa.map((f) => f.title).join(', ')} {sa.length > 1 ? 'are' : 'is'} released under {sa[0].licence.name}, so {sa.length > 1 ? 'their excerpts are' : 'its excerpt is'} shared under the same licence. Jinnx Animations is not affiliated with Blender Studio, and Blender Studio does not endorse us.</p>
+    )}
+  </div>
+</section>

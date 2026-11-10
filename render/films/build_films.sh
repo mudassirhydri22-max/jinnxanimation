@@ -16,20 +16,22 @@ ONLY="${1:-}"        # optional: build one film by name
 mkdir -p "$OUT"
 export SVT_LOG=1  # keep the AV1 encoder quiet
 
-grep -v '^#' films.tsv | while IFS=$'\t' read -r name _ loop clip len; do
+grep -v '^#' films.tsv | while IFS=$'\t' read -r name _ loop clip len precrop; do
   [ -n "$name" ] || continue
   [ -z "$ONLY" ] || [ "$ONLY" = "$name" ] || continue
   in=$(ls "$SRC/$name".* | head -1)
   echo "== $name ($in)"
 
   if [ -z "${SKIP_LOOPS:-}" ]; then
-  crop="crop='min(iw,ih*16/9)':'min(ih,iw*9/16)',scale=1280:720:flags=lanczos,setsar=1"
+  # precrop (optional 6th column) removes letterbox bars baked into the source before the 16:9 crop
+  pre="${precrop:+crop=$precrop,}"
+  crop="${pre}crop='min(iw,ih*16/9)':'min(ih,iw*9/16)',scale=1280:720:flags=lanczos,setsar=1"
   ffmpeg -nostdin -v error -y -ss "$loop" -i "$in" -t 6 -an -vf "$crop" \
     -c:v libx264 -preset slow -crf 25 -pix_fmt yuv420p -g 48 -movflags +faststart "$OUT/$name-loop.mp4"
   ffmpeg -nostdin -v error -y -i "$OUT/$name-loop.mp4" -an \
     -c:v libsvtav1 -preset 6 -crf 40 -g 48 -pix_fmt yuv420p -movflags +faststart "$OUT/$name-loop.av1.mp4"
   ffmpeg -nostdin -v error -y -ss "$(python3 -c "print($loop + 1.5)")" -i "$in" -frames:v 1 \
-    -vf "crop='min(iw,ih*16/9)':'min(ih,iw*9/16)',scale=960:540:flags=lanczos" -q:v 4 "$OUT/$name-poster.jpg"
+    -vf "${pre}crop='min(iw,ih*16/9)':'min(ih,iw*9/16)',scale=960:540:flags=lanczos" -q:v 4 "$OUT/$name-poster.jpg"
   fi
 
   # the excerpt: stereo AAC with a short fade at each end, shared by both video encodes.
