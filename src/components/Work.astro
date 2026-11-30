@@ -1,0 +1,40 @@
+---
+// Our work: the studio's own animated shorts, storybook films and promos (animation only; the
+// movie-style samples are on jinnxbookpress.com). Data in src/data/work.js; media in
+// public/media/work/. Every piece opens in the screening player with sound, credited to Jinnx
+// Animations (not to Blender Studio).
+import { work, workGroups } from '../data/work.js';
+const groups = Object.entries(workGroups).map(([key, label]) => ({ key, label, list: work.filter((w) => w.group === key) }));
+const pad = (n) => String(n).padStart(2, '0');
+const poster = (w) => `/media/work/${w.id}-poster.jpg`;
+---
+<section class="work light" id="work" aria-labelledby="work-title" data-hud="SC 03|Our work">
+  <div class="wrap">
+    <header class="work-head">
+      <h2 id="work-title">Our work</h2>
+      <p class="work-lead">Animated shorts, storybook films and promos, made in our studio with AI in the toolkit. Press any picture to watch it with sound.</p>
+    </header>
+
+    {groups.map((g) => (
+      <div class="work-group">
+        <h3 class="work-group-title">{g.label}</h3>
+        <ol class="work-grid">
+          {g.list.map((w, i) => (
+            <li class="work-card">
+              <div class="work-media">
+                <button class="svc-play" type="button" data-screening-open={w.id} aria-label={`Play ${w.title}, ${w.kind.toLowerCase()}, ${w.runtime}, with sound`}>
+                  <video muted loop playsinline preload="none" poster={poster(w)} data-film-loop={w.id} aria-hidden="true"></video>
+                  <span class="play-cue" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4 2.5v11l9-5.5z" fill="currentColor" /></svg>Play</span>
+                </button>
+                <span class="attraction-kind" aria-hidden="true">{pad(i + 1)} &middot; {w.kind}</span>
+              </div>
+              <h4>{w.title}<span class="attraction-type">{w.runtime}{w.fullRuntime && <> &middot; full film {w.fullRuntime}</>}</span></h4>
+              <p class="attraction-note">{w.note}</p>
+              <a class="link-arrow" href="#brief" data-format={w.format} data-reference={`${w.title} (Jinnx Animations)`}>Start one like this</a>
+            </li>
+          ))}
+        </ol>
+      </div>
+    ))}
+  </div>
+</section>

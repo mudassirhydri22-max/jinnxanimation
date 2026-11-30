@@ -6,6 +6,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { SplitText } from 'gsap/SplitText';
 
 import { films as FILMS, attractions as ATTRACTIONS, holderOf } from '../data/films.js';
+import { work as WORK } from '../data/work.js';
 
 gsap.registerPlugin(ScrollTrigger, SplitText);
 
@@ -759,10 +760,14 @@ const reelPlayer = {
 /* ------------------------------------------------------------------ screening room: open films on one screen */
 // Every film here is by Blender Studio (© Blender Foundation, Creative Commons). None of it is Jinnx work,
 // and the credit line travels with the film everywhere it shows: the screen plate, the HUD and the player.
-const FILM = Object.fromEntries([...FILMS, ...ATTRACTIONS].map((f) => [f.id, f]));
+// The same player also plays the studio's own work (src/data/work.js, `own`), credited to Jinnx and
+// served from media/work/ instead.
+const OWN = WORK.map((w) => ({ ...w, own: true }));
+const FILM = Object.fromEntries([...FILMS, ...ATTRACTIONS, ...OWN].map((f) => [f.id, f]));
 const PEERTUBE = 'https://video.blender.org';
-const filmMedia = (id, kind) => `${CONFIG.media}films/${id}-${kind}${ext()}`;
-const filmImage = (id, kind) => `${CONFIG.media}films/${id}-${kind}.jpg`;
+const mediaDir = (id) => (FILM[id] && FILM[id].own ? 'work/' : 'films/');
+const filmMedia = (id, kind) => `${CONFIG.media}${mediaDir(id)}${id}-${kind}${ext()}`;
+const filmImage = (id, kind) => `${CONFIG.media}${mediaDir(id)}${id}-${kind}.jpg`;
 const startLabel = (format) => `Start ${/^[aeiou]/i.test(format) ? 'an' : 'a'} ${/^\d/.test(format) ? format : format.toLowerCase()}`;
 const filmCredit = (f) => `${f.title} (${f.year}) · © ${holderOf(f)} · ${f.licence.name}`;
 
@@ -919,7 +924,8 @@ const screeningPlayer = {
     this.sound.addEventListener('click', () => { this.muted = !this.muted; this.v.muted = this.muted; this.syncSound(); });
     this.modeBtn.addEventListener('click', () => this.setMode(this.mode === 'full' ? 'clip' : 'full', true));
     dlg.addEventListener('keydown', (e) => {
-      if (e.key === ' ' && e.target === dlg && this.mode === 'clip') { e.preventDefault(); this.v.paused ? this.play() : this.pause(); }
+      const ownFilm = FILM[this.id] && FILM[this.id].own;
+      if (e.key === ' ' && e.target === dlg && (this.mode === 'clip' || ownFilm)) { e.preventDefault(); this.v.paused ? this.play() : this.pause(); }
     });
     $$('[data-screening-open]').forEach((b) => b.addEventListener('click', () => this.open(b.dataset.screeningOpen, 'clip', b)));
   },
@@ -931,7 +937,9 @@ const screeningPlayer = {
     this.isOpen = true;
     pauseBackground();
     this.title.textContent = f.title;
-    this.page.href = f.page;
+    // our own work has no outside film page
+    this.page.hidden = !f.page;
+    if (f.page) this.page.href = f.page;
     this.dlg.style.setProperty('--ar', String(f.ar));
     this.dlg.showModal();
     root.style.overflow = 'hidden';
@@ -944,6 +952,7 @@ const screeningPlayer = {
     const f = FILM[this.id];
     this.mode = mode;
     const full = mode === 'full';
+    if (f.own) { this.setOwnMode(f, full, fromButton); return; }
     this.dlg.classList.toggle('is-full', full);
     const whole = f.fullLabel || 'full film';
     this.credit.textContent = ` · ${f.year} · © ${holderOf(f)} · ${f.licence.name} · ${full ? `${whole} from video.blender.org` : (f.clipLabel || 'excerpt')}`;
@@ -973,6 +982,22 @@ const screeningPlayer = {
       try { this.v.currentTime = 0; } catch (e) { /* metadata not loaded yet: it starts at 0 anyway */ }
       this.play();
     }
+    if (fromButton) this.modeBtn.focus({ preventScroll: true });
+  },
+  // The studio's own work plays whole from our own files, with our own controls. A piece with a
+  // longer cut (`fullId`) offers it on the mode button, in the same player.
+  setOwnMode(f, full, fromButton) {
+    this.removeEmbed();
+    this.dlg.classList.remove('is-full');
+    this.credit.textContent = ` · ${f.kind} · Jinnx Animations${full ? ' · full film' : ''}`;
+    this.modeBtn.hidden = !f.fullId;
+    if (f.fullId) this.modeBtn.textContent = full ? `Back to the ${f.clipLabel || 'short cut'}` : `Watch the full film · ${f.fullRuntime}`;
+    // whole films are H.264 only (see render/own/build_own.sh); only the card loops have AV1 copies
+    const want = `${CONFIG.media}work/${full ? f.fullId : f.id}-film.mp4`;
+    this.v.poster = full ? `${CONFIG.media}work/${f.fullId}-still.jpg` : filmImage(f.id, 'still');
+    if (this.v.dataset.src !== want) { this.v.dataset.src = want; this.v.src = want; }
+    try { this.v.currentTime = 0; } catch (e) { /* metadata not loaded yet: it starts at 0 anyway */ }
+    this.play();
     if (fromButton) this.modeBtn.focus({ preventScroll: true });
   },
   removeEmbed() {
@@ -1013,7 +1038,8 @@ const screeningPlayer = {
   pause() { if (this.v) this.v.pause(); this.setPaused(true); },
   setPaused(paused) {
     this.toggle.dataset.paused = String(paused);
-    this.toggle.setAttribute('aria-label', paused ? 'Play the excerpt' : 'Pause the excerpt');
+    const noun = FILM[this.id] && FILM[this.id].own ? 'film' : 'excerpt';
+    this.toggle.setAttribute('aria-label', paused ? `Play the ${noun}` : `Pause the ${noun}`);
   },
   syncSound() {
     this.sound.setAttribute('aria-pressed', String(this.muted));

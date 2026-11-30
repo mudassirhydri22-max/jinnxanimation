@@ -86,6 +86,19 @@ ffmpeg -ss 2 -i master.mov -frames:v 1 -vf crop=608:1080:656:0,scale=540:960 -q:
 
 If you replace the reel, update `REEL_MARKS` in `src/scripts/main.js` (the second each shot starts at, used when someone presses a sample frame) and the duration shown in `Samples.astro`.
 
+## Our work
+
+The studio's own animated pieces, made in-house with AI tools in the pipeline: animated shorts, a storybook film and promos. Animation only: the movie-style (cinematic) samples are on jinnxbookpress.com's Book Trailers page. Titles, kinds, runtimes and notes are in `src/data/work.js`; the section is `src/components/Work.astro`. Every card plays a silent six-second loop, and pressing it opens the whole piece with sound in the Screening room player, credited to Jinnx Animations. A piece with a longer cut (`fullId`, e.g. Two Homes, One Child) plays the short cut first and offers "Watch the full film".
+
+Media is in `public/media/work/`, built from the masters by `render/own/build_own.sh` (list in `render/own/own.tsv`):
+
+```bash
+SRC=/path/to/masters OUT=public/media/work bash render/own/build_own.sh          # all, skips what is built
+SRC=/path/to/masters OUT=public/media/work bash render/own/build_own.sh cookie   # one piece
+```
+
+Each piece becomes a 6 s loop (H.264 + AV1), a poster, the whole film with sound and a still. Whole films are H.264 only, up to 1280 wide (720 for vertical ads), at CRF 26: that plays on every browser and phone, AV1 would be about 40% smaller but took hours to encode on a 4-core PC (the measurements are in the script). HEVC, 60 fps and 4K masters all come out as 8-bit 30 fps or less. To add a piece: put the master in the masters folder, add a line to `own.tsv`, run the script for it, and add an entry to `work.js` with the same id.
+
 ## Screening room
 
 Twelve short films by Blender Studio, released under Creative Commons Attribution: Spring, Sintel, Charge, Wing It!, Hero, Coffee Run, Sprite Fright, The Daily Dweebs, Caminandes 3: Llamigos, Glass Half, Big Buck Bunny and Elephants Dream. Some of them also illustrate styles in Everything we animate.

@@ -48,7 +48,7 @@ Visitors judge an animation studio by watching. They skim the reel, check the fo
 
 ## Evidence on Hand
 
-None. The studio is new: no client names, past projects, testimonials, numbers, awards or press. Nothing of that kind may be invented. The rendered loops on the site are studio samples and must be labelled as samples wherever a visitor could take them for client work. The Blender Studio films in the Screening room are examples of formats, not evidence of Jinnx work, and must stay labelled that way.
+Since 2026-11-30 the studio's own example work (made in-house with AI tools) is on the site under Our work: animated shorts, a storybook film and promos (animation only; the studio's movie-style samples are on jinnxbookpress.com instead). They are example work, not client projects: no brand in them is named or presented as a client. There are still no client names, testimonials, numbers, awards or press, and nothing of that kind may be invented. The rendered loops on the site are studio samples and must be labelled as samples wherever a visitor could take them for client work. The Blender Studio films in the Screening room are examples of formats, not evidence of Jinnx work, and must stay labelled that way.
 
 ## Product Principles
 

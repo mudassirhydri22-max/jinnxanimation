@@ -1,0 +1,10 @@
+# The studio's own animated pieces (not Blender's): one line per piece, tab-separated.
+# slug	source file (in $SRC)	land|port	loop start in seconds (blank = a quarter of the way in)
+# Animation only: the movie-style (cinematic) samples went to jinnxbookpress.com's Book Trailers page.
+delivery	SPECIAL DELIVERY Animated Short Film.mp4	land
+twohomes	TWO HOMES, ONE CHILD'.mp4	land
+twohomes-full	TWO HOMES, ONE CHILD' (2).mp4	land
+cookie	The Cookie.mp4	land
+ragab	RAGAB'S GLASSES.mp4	land
+promo	Animated Promo.mp4	land
+market-day	hf_20261122_200017_3a1f03a5-1eb6-4bc3-b082-2e8c184bd9fb.mp4	land
